@@ -6,6 +6,20 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     Created on : 8 oct. 2025, 22:28:18
     Author     : Tristan Regnier
 */
+@font-face {
+    font-family: 'consolas';
+    src: url('../font/consolas.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Impact';
+    src: url('../font/impact.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -25,6 +39,8 @@ body {
     line-height: 1.5;
     padding: 35px;
 }
+
+
 
 h1, h2, h3 {
     font-family: "Lacquer", cursive;
@@ -530,7 +546,7 @@ nav {
 
 #TextWelcome h1{
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-size: 120px;
+    font-size: 100px;
     font-weight: 900;
     color: #151515;
     height: 145px;
