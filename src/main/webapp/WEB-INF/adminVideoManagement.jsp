@@ -28,7 +28,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach items="${requestScope.trick}" var="trick">
+                    <c:forEach items="${requestScope.tricks}" var="trick">
                         <tr>
                             <td>${trick.title}</td>
                             <td>${sessionScope.skater.pseudo}</td>
