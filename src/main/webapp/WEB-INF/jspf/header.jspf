@@ -17,7 +17,8 @@
             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
             <c:otherwise>
                 <li><a class="btn btnghost" href="./logIn.html">PROFIL</a></li>
-                <li><a class="btn btnprimary" href="./signIn.html">DÉCONNEXION</a></li>
+                <li><a class="btn btnprimary" href="./newTrick.html">NEW TRICK</a></li>
+                <li><a class="btn btnprimary" href="./signIn.html">DÉCONNEXION</a></li>   
                 <%-- Apparait si l'utilisateur est l'admin --%>
                 <c:if test="${sessionScope.isAdmin}">
                     <li><a class="btn btnprimary" href="./signIn.html">ADMIN</a></li>
