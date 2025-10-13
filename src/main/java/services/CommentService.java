@@ -15,8 +15,8 @@ import java.sql.Statement;
  */
 public class CommentService extends Service<Comment> {
 
-    public CommentService(String table, String idField) {
-        super(table, idField);
+    public CommentService() {
+        super("comment", "id_comment");
     }
 
     @Override

@@ -15,12 +15,13 @@ import java.util.HashMap;
 public abstract class FormChecker<T> {
 
         protected final HashMap<String, String> errors;
-        protected final T formData;
+        //todo : Pourquoi avoir mis final ici ? Il est voué a être modifier ?
+        protected T objet;
         protected final HttpServletRequest req;
 
-        public FormChecker(HttpServletRequest req, T formData) {
+        public FormChecker(HttpServletRequest req, T objet) {
             this.req = req;
-            this.formData = formData;
+            this.objet = objet;
             this.errors = new HashMap<>();
         }
 
@@ -31,6 +32,7 @@ public abstract class FormChecker<T> {
         }
 
         public T getFormData() {
-            return formData;
+            return objet;
         }
     }
+

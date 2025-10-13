@@ -8,20 +8,23 @@
         </a>
         <c:choose>
             <%-- Ce qui n'apparaît que lorsqu'on est déconnecté --%>
-            <c:when test="${empty sessionScope.user}">
+            <c:when test="${empty sessionScope.skater}">
             <ul class="button-header">
-                <li><a class="btn btnghost" href="./logIn.html">CONNEXION</a></li>
-                <li><a class="btn btnprimary" href="./signIn.html">INSCRIPTION</a></li>
+                <li><a class="btn btnghost" href="./public/logIn">CONNEXION</a></li>
+                <li><a class="btn btnprimary" href="./public/singUp">INSCRIPTION</a></li>
             </ul>
             </c:when>
             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
             <c:otherwise>
-                <li><a class="btn btnghost" href="./logIn.html">PROFIL</a></li>
-                <li><a class="btn btnprimary" href="./signIn.html">DÉCONNEXION</a></li>
-                <%-- Apparait si l'utilisateur est l'admin --%>
-                <c:if test="${sessionScope.isAdmin}">
-                    <li><a class="btn btnprimary" href="./signIn.html">ADMIN</a></li>
-                </c:if>
+                <ul  class="button-header">
+                    <li><a class="btn btnghost" href="./profile">PROFIL</a></li>
+                    <c:if test="${sessionScope.isAdmin}">
+                        <li><a class="btn btnprimary" href="./admin">ADMIN</a></li>
+                    </c:if>
+                    <%-- todo : modifier ici pour ajouter la déconnexion et rediriger vers l'acceuil--%>
+                    <li><a class="btn btnprimary" href="./signIn.html">DÉCONNEXION</a></li>
+                    <%-- Apparait si l'utilisateur est l'admin --%>
+                </ul>
             </c:otherwise>
         </c:choose>
     </nav>
