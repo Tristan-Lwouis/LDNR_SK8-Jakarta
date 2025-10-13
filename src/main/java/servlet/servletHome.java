@@ -14,9 +14,6 @@ public class servletHome extends HttpServlet {
     
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-//        var user = (DTOUser) req.getSession().getAttribute("user");
-//        req.setAttribute("articles", ServiceFactory.getArticleService().listByAuthor(user.getId()));
-//        req.setAttribute("comments", ServiceFactory.getCommentService().listByAuthor(user.getId()));
         this.getServletContext()
             .getRequestDispatcher(VIEW)
             .forward(req, resp);

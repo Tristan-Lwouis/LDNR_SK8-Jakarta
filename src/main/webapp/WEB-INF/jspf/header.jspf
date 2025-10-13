@@ -3,7 +3,7 @@
 <header>
     <nav>
         <span class="reverse">SK8</span>
-        <a href="./home.html">
+        <a href="/SK8">
             <img id="logoHeader" src="./assets/image/logo SK8.png" alt="logo">
         </a>
         <c:choose>
