@@ -8,5 +8,4 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lacquer&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="./assets/image/favicon.png">
-<%--todo : modifier les chemins grace a <c:url>--%>
+<link rel="icon" type="image/png" href="<c:url value='/assets/image/favicon.png' />">
