@@ -16,6 +16,10 @@ import org.mindrot.jbcrypt.BCrypt;
  */
 public class SkaterService extends Service<Skater> {
 
+    public SkaterService() {
+        super("skater", "id_skater");
+    }
+
     public SkaterService(String table, String idField) {
         super(table, idField);
     }

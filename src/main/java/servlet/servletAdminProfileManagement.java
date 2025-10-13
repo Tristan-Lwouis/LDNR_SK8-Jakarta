@@ -4,12 +4,17 @@
  */
 package servlet;
 
+import entities.Comment;
+import entities.Skater;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Collection;
+import services.CommentService;
+import services.SkaterService;
 
 /**
  *
@@ -22,6 +27,11 @@ public class servletAdminProfileManagement extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        SkaterService skaterService = new SkaterService();
+        Collection<Skater> skaters = skaterService.list();
+        req.setAttribute("skaters", skaters);
+
         this.getServletContext()
                 .getRequestDispatcher(VIEW)
                 .forward(req, resp);

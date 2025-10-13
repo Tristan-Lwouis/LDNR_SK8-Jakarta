@@ -28,7 +28,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach items="${requestScope.skater}" var="skater">
+                    <c:forEach items="${requestScope.skaters}" var="skater">
+                        <c:if test="${skater.statusSkater == 1}">
                         <tr>
                             <td>${skater.pseudo}</td>
                             <td>${skater.mail}</td>
@@ -39,6 +40,7 @@
                                 </form>
                             </td>
                         </tr>
+                        </c:if>
                     </c:forEach>
                 </tbody>
             </table>
@@ -53,7 +55,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach items="${requestScope.skater}" var="skater">
+                    <c:forEach items="${requestScope.skaters}" var="skater">
                         <tr>
                             <td>${skater.pseudo}</td>
                             <td>${skater.mail}</td>
