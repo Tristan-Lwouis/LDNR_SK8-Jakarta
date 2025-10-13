@@ -1,0 +1,22 @@
+<%-- any content can be specified here e.g.: --%>
+<%@ page pageEncoding="UTF-8" %>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>SK'8</h3>
+            <p>Groupe 3</p>
+            <p>Projet LDNR créer avec Jakarta</p>
+            <p>Auriane, Alizée, Dolores, Tristan</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>CoNtacT</h3>
+            <p>Toulouse, France</p>
+            <p>Crée avec passion pour les Sk'8teЯ</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 SK'8 - Tous droits non réservés | Made with 🔥 by skaters, for skaters [© Mi-Shell Corp]</p>
+    </div>
+</footer>

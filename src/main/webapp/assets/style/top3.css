@@ -1,0 +1,105 @@
+/* VIDEOS DU MOIS */
+.month-video {
+    margin-top: 130px;
+    padding: 24px 16px;
+}
+.month-video h2 {
+    margin-bottom: 16px;
+}
+.top3 {
+    display: flex;
+    /* flex-wrap: wrap; */
+    gap: 24px;
+    align-items: stretch;
+}
+.videoCard {
+    font-family: consolas;
+    background: rgba(17, 17, 17, 0.75);
+    border: 5px solid #414141;
+    border-radius: 2px;
+    padding: 12px;
+    position: relative;
+    flex: 1 1 280px; /* base 280px, grandit jusqu'à occuper la ligne */
+}
+
+/* Pour que le contenu passe au-dessus de la couronne */
+.top3 .videoCard div:not(:first-child) {
+    position: relative;
+    z-index: 1;
+}
+
+.videoCard .player iframe {
+    width: 100%;
+    height: 280px;
+}
+.videoInfo {
+    text-align: left;
+    margin-top: 8px;
+}
+.videoInfo .title {
+
+    font-size: 18px;
+}
+.videoInfo .author {
+    color: #ffd2d2;
+    font-size: 14px;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.actions button {
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid #fe6665;
+    color: #fe6665;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+.actions button:hover {
+    background: #fe6665;
+    color: #111;
+}
+.likebar {
+    position: relative;
+    height: 8px;
+    background: #3b3b3b;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+.likebar .likebar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%; /* a mettre à jour avec Java */
+    background: linear-gradient(50deg, #020202 0%, #fe6665 100%);
+}
+
+.notFirst {
+    transform: translateY(100px);
+}
+
+.crown {
+    position: absolute;
+    top: -30%;
+    left: -10%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.crown img {
+    width: 120px;
+    height: auto;
+}
+
+.crown .rank {
+    position: absolute;
+    top: 25%;
+    left: 90%;
+    font-size: 60px;
+    font-family: "Lacquer";
+    color:  #fe6665;
+}

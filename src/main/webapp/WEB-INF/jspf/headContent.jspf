@@ -1,0 +1,12 @@
+<%-- any content can be specified here e.g.: --%>
+<%@ page pageEncoding="UTF-8" %>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="./assets/style/style.css">
+<link rel="stylesheet" href="./assets/style/top3.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lacquer&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./assets/image/favicon.png">
+<%--todo : modifier les chemins grace a <c:url>--%>
