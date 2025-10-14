@@ -16,8 +16,8 @@ import org.mindrot.jbcrypt.BCrypt;
  */
 public class SkaterService extends Service<Skater> {
 
-    public SkaterService(String table, String idField) {
-        super(table, idField);
+    public SkaterService() {
+        super("skater", "id_skater");
     }
     
     /* public SkaterService() {
@@ -81,5 +81,20 @@ public class SkaterService extends Service<Skater> {
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage(), ex);
         }
+    }
+
+    public Skater read(String email){
+        Skater obj = null;
+        String sql = "SELECT * FROM " + table + " WHERE email=?";
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, email);
+            var rs = stmt.executeQuery();
+            if (rs.first()) {
+                obj = createInstance(rs);
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return obj;
     }
 }

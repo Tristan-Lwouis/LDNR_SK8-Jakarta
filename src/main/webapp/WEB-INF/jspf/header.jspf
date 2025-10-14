@@ -4,24 +4,27 @@
     <nav>
         <span class="reverse">SK8</span>
         <a href="/SK8">
-            <img id="logoHeader" src="./assets/image/logo SK8.png" alt="logo">
+            <img id="logoHeader" src="<c:url value="/assets/image/logo SK8.png"/>" alt="logo">
         </a>
         <c:choose>
             <%-- Ce qui n'apparaît que lorsqu'on est déconnecté --%>
-            <c:when test="${empty sessionScope.user}">
+            <c:when test="${empty sessionScope.skater}">
             <ul class="button-header">
-                <li><a class="btn btnghost" href="./logIn.html">CONNEXION</a></li>
-                <li><a class="btn btnprimary" href="./signIn.html">INSCRIPTION</a></li>
+                <li><a class="btn btnghost" href="<c:url value="/public/logIn"/>">CONNEXION</a></li>
+                <li><a class="btn btnprimary" href="<c:url value="/public/singUp"/>">INSCRIPTION</a></li>
             </ul>
             </c:when>
             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
             <c:otherwise>
-                <li><a class="btn btnghost" href="./logIn.html">PROFIL</a></li>
-                <li><a class="btn btnprimary" href="./signIn.html">DÉCONNEXION</a></li>
-                <%-- Apparait si l'utilisateur est l'admin --%>
-                <c:if test="${sessionScope.isAdmin}">
-                    <li><a class="btn btnprimary" href="./signIn.html">ADMIN</a></li>
-                </c:if>
+                <ul  class="button-header">
+                    <li><a class="btn btnghost" href="<c:url value="/profile"/>">PROFIL</a></li>
+                    <c:if test="${sessionScope.isAdmin}">
+                        <li><a class="btn btnprimary" href="<c:url value="/admin/video-management"/>">ADMIN</a></li>
+                    </c:if>
+                    <%-- todo : modifier ici pour ajouter la déconnexion et rediriger vers l'acceuil--%>
+                    <li><a class="btn btnprimary" href="<c:url value="/profile/signout"/>">DÉCONNEXION</a></li>
+                    <%-- Apparait si l'utilisateur est l'admin --%>
+                </ul>
             </c:otherwise>
         </c:choose>
     </nav>
