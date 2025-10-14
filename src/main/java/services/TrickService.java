@@ -32,8 +32,8 @@ public class TrickService extends Service<Trick> {
 
     @Override
     public void create(Trick obj) throws RuntimeException {
-        String sql = "INSERT INTO trick (title, description, videoUrl, creationDate, id_skater)"
-                + " VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO trick (title, description, videoUrl, id_skater)"
+                + " VALUES (?, ?, ?, ?)";
         try {
             var stmt = connection.prepareStatement(
                     sql, // Requête à exécuter
@@ -42,8 +42,7 @@ public class TrickService extends Service<Trick> {
             stmt.setString(1, obj.getTitle());
             stmt.setString(2, obj.getDescription());
             stmt.setString(3, obj.getVideoUrl());
-            stmt.setDate(4, obj.getCreationDate());
-            stmt.setLong(5, obj.getId_skater());
+            stmt.setLong(4, obj.getId_skater());
             stmt.executeUpdate();
             ResultSet keys = stmt.getGeneratedKeys();
             if (keys.first()) {
