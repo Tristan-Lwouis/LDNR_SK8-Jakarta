@@ -8,6 +8,8 @@ import entities.Trick;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Collection;
 
 /**
  *
@@ -26,6 +28,7 @@ public class TrickService extends Service<Trick> {
         t.setDescription(rs.getString("description"));
         t.setVideoUrl(rs.getString("videoUrl"));
         t.setId_skater(rs.getLong("id_skater"));
+        //todo : ajouter la date
         return t;
     }
 
@@ -67,5 +70,19 @@ public class TrickService extends Service<Trick> {
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage(), ex);
         }
+    }
+
+    public ArrayList<Trick> getMonthTricks() throws SQLException {
+        ArrayList<Trick> monthTricks = new ArrayList<>();
+        String sql = "SELECT * FROM " + table + " ORDER BY creationDate DESC LIMIT 10";
+        try (var stmt = connection.prepareStatement(sql)) {
+            var rs = stmt.executeQuery();
+            while (rs.next()) {
+                monthTricks.add(createInstance(rs));
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return monthTricks;
     }
 }

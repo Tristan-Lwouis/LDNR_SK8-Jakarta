@@ -4,6 +4,9 @@
  */
 package entities;
 
+import services.ServiceFactory;
+
+import java.sql.Date;
 import java.util.Objects;
 
 /**
@@ -17,6 +20,8 @@ public class Trick extends Entity {
     private String description;
     private String videoUrl;
     private Long id_skater;
+    //todo : es ce que le "format" Date.sql correspond a ce qu'on a besoin ?
+    private Date creationDate;
 
     @Override
     public Long getId() {
@@ -66,6 +71,18 @@ public class Trick extends Entity {
 
     public void setId_skater(Long id_skater) {
         this.id_skater = id_skater;
+    }
+
+    public Date getCreationDate() {
+        return creationDate;
+    }
+
+    public void setCreationDate(Date creationDate) {
+        this.creationDate = creationDate;
+    }
+
+    public Skater getSkater() {
+        return ServiceFactory.getSkaterService().read(id_skater);
     }
 
     @Override
