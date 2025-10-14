@@ -19,12 +19,10 @@ public class SkaterService extends Service<Skater> {
     public SkaterService() {
         super("skater", "id_skater");
     }
-    
+
     /* public SkaterService() {
         super(table, idField);
     }*/
-    
-
     protected Skater createInstance(ResultSet rs) throws SQLException {
         Skater s = new Skater();
         s.setId_skater(rs.getInt("id_skater"));
@@ -83,14 +81,15 @@ public class SkaterService extends Service<Skater> {
         }
     }
 
-    public Skater read(String email){
+    public Skater read(String email) {
         Skater obj = null;
         String sql = "SELECT * FROM " + table + " WHERE email=?";
         try (var stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, email);
-            var rs = stmt.executeQuery();
-            if (rs.first()) {
-                obj = createInstance(rs);
+            try (var rs = stmt.executeQuery()) {
+                if (rs.next()) {                                //change first by next pour parcourir tout le ableau
+                    obj = createInstance(rs);
+                }
             }
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage(), ex);

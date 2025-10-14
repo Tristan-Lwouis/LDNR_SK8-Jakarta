@@ -8,6 +8,7 @@ import entities.Skater;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
+import services.SkaterService;
 
 /**
  *
@@ -56,8 +57,27 @@ public class SignUpChecker {
         if (confirm == null || !confirm.equals(password)) {
             errors.put("confirm", "La confirmation doit être identique au mot de passe.");
         }
-        
-        
+
+        // Email déjà existant ou désactivé ===
+        SkaterService skaterService = new SkaterService();
+        Skater existing = skaterService.read(email);
+
+        if (existing != null) {
+        System.out.println("DEBUG EMAIL EXISTANT -> status: " + existing.getStatusSkater());
+
+        if (existing.getStatusSkater() == 2) {
+            errors.put("email", "⚠️ Ce compte a été désactivé par l’administrateur. Inscription impossible.");
+            //System.out.println("DEBUG ERREUR AJOUTÉE -> " + errors);
+            return; // arreter la validation ici
+        } else {
+            errors.put("email", "Un compte avec cet email existe déjà.");
+            //System.out.println("DEBUG ERREUR AJOUTÉE -> " + errors);
+            return;
+        }
+    }
+
+   
+
 
     }
 
