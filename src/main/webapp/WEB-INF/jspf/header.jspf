@@ -18,12 +18,10 @@
             <c:otherwise>
                 <ul  class="button-header">
                     <li><a class="btn btnghost" href="<c:url value="/profile"/>">PROFIL</a></li>
-                    <c:if test="${sessionScope.isAdmin}">
+                    <c:if test="${sessionScope.isAdmin}"> <%-- Apparait si l'utilisateur est l'admin --%>
                         <li><a class="btn btnprimary" href="<c:url value="/admin/video-management"/>">ADMIN</a></li>
                     </c:if>
-                    <%-- todo : modifier ici pour ajouter la déconnexion et rediriger vers l'acceuil--%>
-                    <li><a class="btn btnprimary" href="<c:url value="/profile/signout"/>">DÉCONNEXION</a></li>
-                    <%-- Apparait si l'utilisateur est l'admin --%>
+                    <li><a class="btn btnprimary" href="<c:url value="/profile/signOut"/>">DÉCONNEXION</a></li>                 
                 </ul>
             </c:otherwise>
         </c:choose>
