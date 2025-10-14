@@ -4,12 +4,15 @@
  */
 package servlet;
 
+import entities.Skater;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import jobs.SignUpChecker;
+import services.SkaterService;
 
 /**
  *
@@ -28,4 +31,44 @@ public class servletSignUp extends HttpServlet{
             .forward(req, resp);
     }
     
+     @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        // Utiliser le SignUpChecker
+        var checker = new SignUpChecker(req);
+        checker.checkForm();
+
+        // Envoyer les résultats à la vue
+        req.setAttribute("data", checker.getData());
+        req.setAttribute("errors", checker.getErrors());
+
+        if (checker.getErrors().isEmpty()) {
+            // Si pas d'erreurs, enregistrer en DB
+            
+            Skater skater= new Skater();
+            var pseudo=req.getParameter("pseudo");
+            var email=req.getParameter("email");
+            var password=req.getParameter("password");
+        
+            skater.setPseudo(pseudo);
+            skater.setEmail(email);
+            skater.setPassword(password);
+            
+            //Les mettre en BDD
+            //SkaterService skaterService=new SkaterService();
+            //skaterService.persist(skater);
+            
+        
+            req.setAttribute("success", "✅ Données enregistrées avec succès !");
+            
+        }
+        //acceder au context depuis la servlet (sans accès hors la servlet)
+        this.getServletContext()
+                .getRequestDispatcher("/WEB-INF/signup.jsp")
+                .forward(req, resp);
+    }
 }
+
+    
+

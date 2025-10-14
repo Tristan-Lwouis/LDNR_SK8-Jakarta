@@ -19,6 +19,11 @@ public class SkaterService extends Service<Skater> {
     public SkaterService(String table, String idField) {
         super(table, idField);
     }
+    
+    /* public SkaterService() {
+        super(table, idField);
+    }*/
+    
 
     protected Skater createInstance(ResultSet rs) throws SQLException {
         Skater s = new Skater();

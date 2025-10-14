@@ -24,18 +24,22 @@
                     <div class="formLabelInput">
                         <label for="pseudo">Psuedo</label>
                         <input id="pseudo" name="pseudo" type="text" placeholder="Ton blaze" value="<c:out value="${requestScope.data.pseudo}"/>" required>
+                        <span class="error">${errors.pseudo}</span>
                     </div>
                     <div class="formLabelInput">
                         <label for="email">Email</label>
                         <input id="email" name="email" type="email" placeholder="tony-hawk@proskater.com" value="<c:out value="${requestScope.data.pseudo}"/>" required>
+                        <span class="error">${errors.email}</span>
                     </div>
                     <div class="formLabelInput">
                         <label for="password">Mot de passe</label>
                         <input id="password" name="password" type="password" placeholder="••••••••" value="<c:out value="${requestScope.data.password}"/>" required>
+                        <span class="error">${errors.password}</span>
                     </div>
                     <div class="formLabelInput">
                         <label for="confirm">Confirmer le mot de passe</label>
                         <input id="confirm" name="confirm" type="password" placeholder="••••••••" value="<c:out value="${requestScope.data.password}"/>" required>
+                        <span class="error">${errors.password}</span>
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="btn btnprimary">Créer mon compte</button>

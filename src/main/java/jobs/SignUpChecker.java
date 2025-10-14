@@ -4,6 +4,7 @@
  */
 package jobs;
 
+import entities.Skater;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
@@ -15,13 +16,13 @@ import java.util.Map;
 public class SignUpChecker {
 
     private Map<String, String> errors;   // Map d'erreurs
-    private skater data;               // user avec données du formulaire
+    private Skater data;               // user avec données du formulaire
     private HttpServletRequest req;       // Request pour lire les paramètres
 
     // Constructor
     public SignUpChecker(HttpServletRequest request) {
         this.req = request;
-        this.data = new skater();
+        this.data = new Skater();
         this.errors = new HashMap<>();
     }
 
@@ -35,7 +36,7 @@ public class SignUpChecker {
         // Remplir le DTO
         data.setEmail(email);
         data.setPassword(password);
-        data.setConfirm(confirm);
+       // data.setConfirm(confirm);
 
         // Validations
         if (email == null || !email.contains("@")) {
@@ -53,7 +54,7 @@ public class SignUpChecker {
     }
 
     // Getters
-    public skater getData() {
+    public Skater getData() {
         return data;
     }
 
