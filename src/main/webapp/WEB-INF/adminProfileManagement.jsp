@@ -36,6 +36,7 @@
                             <td>
                                 <form action="<c:url value="/admin/profile-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${skater.id_skater}">
+                                    <input type="hidden" name="action" value="reactivate">
                                     <button type="submit">Ré-activer</button>
                                 </form>
                             </td>
@@ -56,22 +57,26 @@
                 </thead>
                 <tbody>
                     <c:forEach items="${requestScope.skaters}" var="skater">
-                        <tr>
-                            <td>${skater.pseudo}</td>
-                            <td>${skater.email}</td>
-                            <td>
-                                <form action="<c:url value="/admin/profile-management"/>" method="post">
-                                    <input type="hidden" id="id" name="id" value="${skater.id_skater}">
-                                    <button type="submit">Désactiver</button>
-                                </form>
-                            </td>
-                            <td>
-                                <form action="<c:url value="/admin/profile-management"/>" method="post">
-                                    <input type="hidden" id="id" name="id" value="${skater.id_skater}">
-                                    <button type="submit">Supprimer</button>
-                                </form>
-                            </td>
-                        </tr>
+                        <c:if test="${skater.statusSkater == 0}">
+                            <tr>
+                                <td>${skater.pseudo}</td>
+                                <td>${skater.email}</td>
+                                <td>
+                                    <form action="<c:url value="/admin/profile-management"/>" method="post">
+                                        <input type="hidden" id="id" name="id" value="${skater.id_skater}">
+                                        <input type="hidden" name="action" value="desactivate">
+                                        <button type="submit">Désactiver</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form action="<c:url value="/admin/profile-management"/>" method="post">
+                                        <input type="hidden" id="id" name="id" value="${skater.id_skater}">
+                                        <input type="hidden" name="action" value="delete">
+                                        <button type="submit">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </c:if>
                     </c:forEach>
                 </tbody>
             </table>

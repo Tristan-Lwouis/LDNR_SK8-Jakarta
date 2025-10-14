@@ -4,6 +4,7 @@
  */
 package services;
 
+import entities.Comment;
 import entities.Skater;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -63,7 +64,7 @@ public class SkaterService extends Service<Skater> {
     @Override
     public void update(Skater obj) throws RuntimeException {
         try {
-            String sql = "UPDATE skater SET pseudo=?, email=?, password=?, imageUrl=?, status=? "
+            String sql = "UPDATE skater SET pseudo=?, email=?, password=?, imageUrl=?, statusSkater=? "
                     + "WHERE id_skater=?";
             var stmt = connection.prepareStatement(sql);
             stmt.setString(1, obj.getPseudo());
@@ -91,5 +92,22 @@ public class SkaterService extends Service<Skater> {
             throw new RuntimeException(ex.getMessage(), ex);
         }
         return obj;
+    }
+
+    public Skater getSkaterById(int id) {
+
+        Skater obj = null;
+        String sql = "SELECT * FROM " + table + " WHERE id_skater = ?";
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            var rs = stmt.executeQuery();
+            if (rs.first()) {
+                obj = createInstance(rs);
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return obj;
+
     }
 }

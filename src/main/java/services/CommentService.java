@@ -8,6 +8,8 @@ import entities.Comment;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -86,4 +88,20 @@ public class CommentService extends Service<Comment> {
         return obj;
 
     }
+
+    public List<Comment> readCommentsBySkater(long skaterId) {
+        List<Comment> comments = new ArrayList<>();
+        String sql = "SELECT * FROM comment WHERE id_skater = ?";
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setLong(1, skaterId);
+            var rs = stmt.executeQuery();
+            while (rs.next()) {
+                comments.add(createInstance(rs));
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return comments;
+    }
+
 }
