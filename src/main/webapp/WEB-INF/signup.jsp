@@ -20,7 +20,7 @@
                 <img id="cross" src="${pageContext.request.contextPath}/assets/image/Cross.png" alt="cross">
                 <img id="arrow" src="${pageContext.request.contextPath}/assets/image/arrow.png" alt="arrow">
 
-                <form class="form" action="#" method="post" novalidate>
+                <form class="form" action="${pageContext.request.contextPath}/public/signup" method="post" novalidate>
                     <div class="formLabelInput">
                         <label for="pseudo">Psuedo</label>
                         <input id="pseudo" name="pseudo" type="text" placeholder="Ton blaze" value="<c:out value="${requestScope.data.pseudo}"/>" required>
@@ -39,13 +39,17 @@
                     <div class="formLabelInput">
                         <label for="confirm">Confirmer le mot de passe</label>
                         <input id="confirm" name="confirm" type="password" placeholder="••••••••" value="<c:out value="${requestScope.data.password}"/>" required>
-                        <span class="error">${errors.password}</span>
+                        <span class="error">${errors.confirm}</span>
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="btn btnprimary">Créer mon compte</button>
                         <a class="btn btnghost" href="./login.html">J’ai déjà un compte</a>
                     </div>
                 </form>
+                <c:if test="${not empty success}">
+                    <p class="success">${success}</p>
+                </c:if>
+
             </section>
         </main>
         <%@include file="jspf/footer.jspf" %>

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package jobs;
+package checkers;
 
 import entities.Skater;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,16 +29,22 @@ public class SignUpChecker {
     // Validation + persistance
     public void checkForm() {
         // Récupérer les paramètres du formulaire
+        String pseudo = req.getParameter("pseudo");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String confirm = req.getParameter("confirm");
 
         // Remplir le DTO
+        data.setPseudo(pseudo);
         data.setEmail(email);
         data.setPassword(password);
-       // data.setConfirm(confirm);
+        // data.setConfirm(confirm);
 
         // Validations
+        if (pseudo == null || pseudo.isBlank()) {
+            errors.put("pseudo", "Le pseudo est obligatoire.");
+        }
+
         if (email == null || !email.contains("@")) {
             errors.put("email", "L'email doit contenir '@'.");
         }
@@ -50,6 +56,8 @@ public class SignUpChecker {
         if (confirm == null || !confirm.equals(password)) {
             errors.put("confirm", "La confirmation doit être identique au mot de passe.");
         }
+        
+        
 
     }
 

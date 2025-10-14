@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import jobs.SignUpChecker;
+import checkers.SignUpChecker;
 import services.SkaterService;
 
 /**
@@ -54,9 +54,12 @@ public class servletSignUp extends HttpServlet{
             skater.setPseudo(pseudo);
             skater.setEmail(email);
             skater.setPassword(password);
+            skater.setStatusSkater(0);  //valeur par defaut
             
             //Les mettre en BDD
-            //SkaterService skaterService=new SkaterService();
+            SkaterService skaterService=new SkaterService();
+            skaterService.create(skater);
+            
             //skaterService.persist(skater);
             
         
@@ -64,9 +67,12 @@ public class servletSignUp extends HttpServlet{
             
         }
         //acceder au context depuis la servlet (sans accès hors la servlet)
-        this.getServletContext()
+        /*this.getServletContext()
                 .getRequestDispatcher("/WEB-INF/signup.jsp")
-                .forward(req, resp);
+                .forward(req, resp);*/
+        
+        this.getServletContext().getRequestDispatcher(VIEW).forward(req, resp);
+
     }
 }
 

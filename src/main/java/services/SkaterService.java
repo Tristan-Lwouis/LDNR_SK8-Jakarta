@@ -43,7 +43,7 @@ public class SkaterService extends Service<Skater> {
         // Hashage du mot de passe
         String hashPwd = BCrypt.hashpw(obj.getPassword(), BCrypt.gensalt(12));
 
-        String sql = "INSERT INTO skater (pseudo, email, password, imageUrl, status)"
+        String sql = "INSERT INTO skater (pseudo, email, password, imageUrl, statusSkater)"
                 + " VALUES (?, ?, ?, ?, ?)";
         try {
             var stmt = connection.prepareStatement(
@@ -68,7 +68,7 @@ public class SkaterService extends Service<Skater> {
     @Override
     public void update(Skater obj) throws RuntimeException {
         try {
-            String sql = "UPDATE skater SET pseudo=?, email=?, password=?, imageUrl=?, status=? "
+            String sql = "UPDATE skater SET pseudo=?, email=?, password=?, imageUrl=?, statusSkater=? "
                     + "WHERE id_skater=?";
             var stmt = connection.prepareStatement(sql);
             stmt.setString(1, obj.getPseudo());
