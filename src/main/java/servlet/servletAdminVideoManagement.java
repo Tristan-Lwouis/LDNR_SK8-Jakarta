@@ -46,8 +46,8 @@ public class servletAdminVideoManagement extends HttpServlet {
             if (idStr != null) {
                 try {
                     int id = Integer.parseInt(idStr);
-                    TrickService articleService = new TrickService();
-                    articleService.delete(id); // supprime la video en DB
+                    TrickService trickService = new TrickService();
+                    trickService.delete(id); // supprime la video en DB
                 } catch (NumberFormatException e) {
                     // gérer l'erreur si id invalide
                     req.setAttribute("error", "Identifiant invalide");
