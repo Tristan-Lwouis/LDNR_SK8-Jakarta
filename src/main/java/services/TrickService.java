@@ -19,10 +19,6 @@ public class TrickService extends Service<Trick> {
         super("trick", "id_trick");
     }
 
-    public TrickService(String table, String idField) {
-        super(table, idField);
-    }
-
     protected Trick createInstance(ResultSet rs) throws SQLException {
         Trick t = new Trick();
         t.setId_trick(rs.getLong("id_trick"));

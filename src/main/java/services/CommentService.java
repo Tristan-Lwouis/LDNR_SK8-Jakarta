@@ -19,10 +19,6 @@ public class CommentService extends Service<Comment> {
         super("comment", "id_comment");
     }
 
-    public CommentService(String table, String idField) {
-        super(table, idField);
-    }
-
     @Override
     protected Comment createInstance(ResultSet rs) throws SQLException {
         Comment c = new Comment();
