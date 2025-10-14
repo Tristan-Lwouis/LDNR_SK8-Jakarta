@@ -25,14 +25,15 @@ public class TrickService extends Service<Trick> {
         t.setTitle(rs.getString("title"));
         t.setDescription(rs.getString("description"));
         t.setVideoUrl(rs.getString("videoUrl"));
+        t.setCreationDate(rs.getDate("creationDate"));
         t.setId_skater(rs.getLong("id_skater"));
         return t;
     }
 
     @Override
     public void create(Trick obj) throws RuntimeException {
-        String sql = "INSERT INTO trick (title, description, videoUrl, id_skater)"
-                + " VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO trick (title, description, videoUrl, creationDate, id_skater)"
+                + " VALUES (?, ?, ?, ?, ?)";
         try {
             var stmt = connection.prepareStatement(
                     sql, // Requête à exécuter
@@ -41,7 +42,8 @@ public class TrickService extends Service<Trick> {
             stmt.setString(1, obj.getTitle());
             stmt.setString(2, obj.getDescription());
             stmt.setString(3, obj.getVideoUrl());
-            stmt.setLong(4, obj.getId_skater());
+            stmt.setDate(4, obj.getCreationDate());
+            stmt.setLong(5, obj.getId_skater());
             stmt.executeUpdate();
             ResultSet keys = stmt.getGeneratedKeys();
             if (keys.first()) {
@@ -55,14 +57,15 @@ public class TrickService extends Service<Trick> {
     @Override
     public void update(Trick obj) throws RuntimeException {
         try {
-            String sql = "UPDATE trick SET title=?, description=?, videoUrl=?, "
+            String sql = "UPDATE trick SET title=?, description=?, videoUrl=?, creationDate=? "
                     + "id_skater=? WHERE id_trick=?";
             var stmt = connection.prepareStatement(sql);
             stmt.setString(1, obj.getTitle());
             stmt.setString(2, obj.getDescription());
             stmt.setString(3, obj.getVideoUrl());
-            stmt.setLong(4, obj.getId_skater());
-            stmt.setLong(5, obj.getId_trick());
+            stmt.setDate(4, obj.getCreationDate());
+            stmt.setLong(5, obj.getId_skater());
+            stmt.setLong(6, obj.getId_trick());
             stmt.executeUpdate();
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage(), ex);

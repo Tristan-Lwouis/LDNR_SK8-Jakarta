@@ -42,5 +42,20 @@ public class servletAdminVideoManagement extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
+            String idStr = req.getParameter("id");
+            if (idStr != null) {
+                try {
+                    int id = Integer.parseInt(idStr);
+                    TrickService articleService = new TrickService();
+                    articleService.delete(id); // supprime la video en DB
+                } catch (NumberFormatException e) {
+                    // gérer l'erreur si id invalide
+                    req.setAttribute("error", "Identifiant invalide");
+                }
+        }
+
+        // Après suppression, rediriger vers la liste des articles
+        resp.sendRedirect(req.getContextPath() + "/admin/video-management"); // recharge la page admin
+
     }
 }

@@ -31,7 +31,7 @@
                     <c:forEach items="${requestScope.tricks}" var="trick">
                         <tr>
                             <td>${trick.title}</td>
-                            <td>${sessionScope.skater.pseudo}</td>
+                            <td>${trick.id_skater}</td>
                             <td>${trick.creationDate}</td>
                             <td>
                                 <form action="<c:url value="/admin/video-management"/>" method="post">

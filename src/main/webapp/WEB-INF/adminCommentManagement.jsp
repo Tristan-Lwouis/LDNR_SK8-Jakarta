@@ -33,8 +33,8 @@
                     <c:forEach items="${requestScope.comments}" var="comment">
                         <c:if test="${comment.statusCom == 1}">
                         <tr>
-                            <td>${comment.skater.pseudo}</td>
-                            <td>${comment.skater.mail}</td>
+                            <td>${comment.id_skater}</td>
+                            <td>${comment.id_skater}</td>
                             <td>${comment.content}</td>
                             <td>
                                 <form action="<c:url value="/admin/comment-management"/>" method="post">

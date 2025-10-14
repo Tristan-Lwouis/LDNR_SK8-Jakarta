@@ -4,6 +4,7 @@
  */
 package entities;
 
+import java.sql.Date;
 import java.util.Objects;
 
 /**
@@ -16,17 +17,8 @@ public class Trick extends Entity {
     private String title;
     private String description;
     private String videoUrl;
+    private Date creationDate;
     private Long id_skater;
-
-    @Override
-    public Long getId() {
-        return id_trick;
-    }
-
-    @Override
-    public void setId(Long id) {
-        this.id_trick = id;
-    }
 
     public Long getId_trick() {
         return id_trick;
@@ -60,6 +52,14 @@ public class Trick extends Entity {
         this.videoUrl = videoUrl;
     }
 
+    public Date getCreationDate() {
+        return creationDate;
+    }
+
+    public void setCreationDate(Date creationDate) {
+        this.creationDate = creationDate;
+    }
+
     public Long getId_skater() {
         return id_skater;
     }
@@ -70,12 +70,13 @@ public class Trick extends Entity {
 
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = 97 * hash + Objects.hashCode(this.id_trick);
-        hash = 97 * hash + Objects.hashCode(this.title);
-        hash = 97 * hash + Objects.hashCode(this.description);
-        hash = 97 * hash + Objects.hashCode(this.videoUrl);
-        hash = 97 * hash + Objects.hashCode(this.id_skater);
+        int hash = 3;
+        hash = 59 * hash + Objects.hashCode(this.id_trick);
+        hash = 59 * hash + Objects.hashCode(this.title);
+        hash = 59 * hash + Objects.hashCode(this.description);
+        hash = 59 * hash + Objects.hashCode(this.videoUrl);
+        hash = 59 * hash + Objects.hashCode(this.creationDate);
+        hash = 59 * hash + Objects.hashCode(this.id_skater);
         return hash;
     }
 
@@ -103,20 +104,25 @@ public class Trick extends Entity {
         if (!Objects.equals(this.id_trick, other.id_trick)) {
             return false;
         }
+        if (!Objects.equals(this.creationDate, other.creationDate)) {
+            return false;
+        }
         return Objects.equals(this.id_skater, other.id_skater);
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Trick{");
-        sb.append("id_trick=").append(id_trick);
-        sb.append(", title=").append(title);
-        sb.append(", description=").append(description);
-        sb.append(", videoUrl=").append(videoUrl);
-        sb.append(", id_skater=").append(id_skater);
-        sb.append('}');
-        return sb.toString();
+        return "Trick{" + "id_trick=" + id_trick + ", title=" + title + ", description=" + description + ", videoUrl=" + videoUrl + ", creationDate=" + creationDate + ", id_skater=" + id_skater + '}';
+    }
+
+    @Override
+    public Long getId() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void setId(Long id) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
 }
