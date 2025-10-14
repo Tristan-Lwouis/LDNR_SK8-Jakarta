@@ -12,7 +12,7 @@
 <main class="auth-page">
     <h1>CoNneXiOn</h1>
     <section class="card">
-        <img id="eye" src="./assets/image/eye.png" alt="eye">
+        <img id="eye" src="<c:url value="/assets/image/eye.png"/>" alt="eye">
         <form class="form" action="#" method="post" novalidate>
             <div class="formLabelInput">
                 <label for="email">Email</label>
@@ -23,8 +23,8 @@
                 <input id="password" name="password" type="password" placeholder="••••••••" required>
             </div>
             <div class="form-actions">
-                <button type="submit" class="btn btnprimary">Se connecter</button>
-                <a class="btn btnghost" href="./singin.html">Créer un compte</a>
+                <button type="submit" class="btn btnprimary">SE CONNECTER</button>
+                <a class="btn btnghost" href="./singin.html">CRÉER UN COMPTE</a>
             </div>
         </form>
         <img src="" alt="">
