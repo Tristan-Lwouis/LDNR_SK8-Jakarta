@@ -9,5 +9,5 @@ package checkers;
  * @author Auriane Mignon
  */
 public class newTrickChecker {
-
+//a faire
 }
