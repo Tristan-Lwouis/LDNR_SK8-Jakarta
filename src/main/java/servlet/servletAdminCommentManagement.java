@@ -46,9 +46,17 @@ public class servletAdminCommentManagement extends HttpServlet {
             String idStr = req.getParameter("id");
             if (idStr != null) {
                 try {
-//                    int id = Integer.parseInt(idStr);
-//                    CommentService commentService = new CommentService();
-//                    commentService.delete(id); // supprime l'article en DB
+                    int id = Integer.parseInt(idStr);
+
+                    CommentService commentService = new CommentService();
+                    Comment comment = commentService.getCommentById(id);
+                    if (comment != null) {
+                        comment.setStatusCom(2); // on met le statut à 2
+                        commentService.persist(comment); // on met à jour dans la base
+                    } else {
+                        req.setAttribute("error", "Commentaire non trouvé");
+                    }
+
                 } catch (NumberFormatException e) {
                     // gérer l'erreur si id invalide
                     req.setAttribute("error", "Identifiant invalide");
@@ -62,16 +70,17 @@ public class servletAdminCommentManagement extends HttpServlet {
                 try {
                     int id = Integer.parseInt(idStr);
                     CommentService commentService = new CommentService();
-                    commentService.delete(id); // supprime l'utilisateur en DB
+                    commentService.delete(id); // supprime la video en DB
                 } catch (NumberFormatException e) {
+                    // gérer l'erreur si id invalide
                     req.setAttribute("error", "Identifiant invalide");
                 }
-            }
         }
 
         // Après suppression, rediriger vers la liste des articles
-        resp.sendRedirect(req.getContextPath() + "/admin"); // recharge la page admin
+        resp.sendRedirect(req.getContextPath() + "/admin/comment-management"); // recharge la page admin
 
+        }
     }
 
 }

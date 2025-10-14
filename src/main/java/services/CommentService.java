@@ -70,4 +70,20 @@ public class CommentService extends Service<Comment> {
         }
     }
 
+    public Comment getCommentById(int id) {
+
+        Comment obj = null;
+        String sql = "SELECT * FROM " + table + " WHERE id_comment = ?";
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            var rs = stmt.executeQuery();
+            if (rs.first()) {
+                obj = createInstance(rs);
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return obj;
+
+    }
 }
