@@ -15,7 +15,7 @@ import java.io.IOException;
  *
  * @author Auriane Mignon
  */
-@WebServlet(urlPatterns = "/newTrick")
+@WebServlet(urlPatterns = "/profil/newTrick")
 public class servletNewTrick extends HttpServlet {
 
     private static final String VIEW = "/WEB-INF/newTrick.jsp";

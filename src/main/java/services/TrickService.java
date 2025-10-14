@@ -15,8 +15,8 @@ import java.sql.Statement;
  */
 public class TrickService extends Service<Trick> {
 
-    public TrickService(String table, String idField) {
-        super(table, idField);
+    public TrickService() {
+        super("trick", "id_trick");
     }
 
     protected Trick createInstance(ResultSet rs) throws SQLException {

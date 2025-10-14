@@ -17,7 +17,7 @@
         <main class="auth-page">
             <h1>Poster un Trick</h1>
             <section class="card">
-                <img id="kurt" src="./assets/image/Kurt-smile.png" alt="kurtSmille">
+                <img id="kurt" src="<c:url value="/assets/image/Kurt-smile.png"/>" alt="kurtSmille">
                 <form class="form" action="/newTrick" method="post" novalidate>
                     <div class="formLabelInput">
                         <label for="titre">Titre du trick</label>
@@ -32,7 +32,7 @@
                         <input id="video-url" name="video-url" type="url" placeholder="https://youtube.com/michel?=..." required>
                     </div>
                     <div class="form-actions">
-                        <button type="submit" class="btn btnprimary">Poster mon trick</button>
+                        <button type="submit" class="btn btnprimary" >Poster mon trick</button>
                         <a class="btn btnghost" href="./home.html">Annuler</a>
                     </div>
                 </form>

@@ -15,6 +15,7 @@ import java.sql.Statement;
  */
 public class VoteService extends Service<Vote> {
 
+    //todo : es ce qu'il y a vraiment besoin d'un service pour les votes ?
     public VoteService(String table, String idField) {
         super(table, idField);
     }
