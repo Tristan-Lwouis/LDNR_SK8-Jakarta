@@ -11,7 +11,7 @@
             <c:when test="${empty sessionScope.skater}">
             <ul class="button-header">
                 <li><a class="btn btnghost" href="<c:url value="/public/logIn"/>">CONNEXION</a></li>
-                <li><a class="btn btnprimary" href="<c:url value="/public/singUp"/>">INSCRIPTION</a></li>
+                <li><a class="btn btnprimary" href="<c:url value="/public/signup"/>">INSCRIPTION</a></li>
             </ul>
             </c:when>
             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
