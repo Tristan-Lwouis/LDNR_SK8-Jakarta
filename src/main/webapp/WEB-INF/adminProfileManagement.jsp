@@ -29,7 +29,7 @@
                 </thead>
                 <tbody>
                     <c:forEach items="${requestScope.skaters}" var="skater">
-                        <c:if test="${skater.statusSkater == 1}">
+                        <c:if test="${skater.statusSkater == 1 && skater.id_skater != 1}">
                         <tr>
                             <td>${skater.pseudo}</td>
                             <td>${skater.email}</td>

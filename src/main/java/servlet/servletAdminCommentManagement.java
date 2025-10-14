@@ -5,6 +5,7 @@
 package servlet;
 
 import entities.Comment;
+import entities.Skater;
 import entities.Trick;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,7 +14,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 import services.CommentService;
+import services.SkaterService;
 import services.TrickService;
 
 /**
@@ -28,9 +32,25 @@ public class servletAdminCommentManagement extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
+        SkaterService skaterService = new SkaterService();
         CommentService commentService = new CommentService();
+
+        Collection<Skater> skaters = skaterService.list();
         Collection<Comment> comments = commentService.list();
+
+        Map<Long, String> skaterMapPseudo = new HashMap<>();
+        for (Skater s : skaters) {
+            skaterMapPseudo.put(s.getId_skater(), s.getPseudo());
+        }
+
+        Map<Long, String> skaterMapEmail = new HashMap<>();
+        for (Skater s : skaters) {
+            skaterMapEmail.put(s.getId_skater(), s.getEmail());
+        }
+
         req.setAttribute("comments", comments);
+        req.setAttribute("skaterMapPseudo", skaterMapPseudo);
+        req.setAttribute("skaterMapEmail", skaterMapEmail);
 
         this.getServletContext()
                 .getRequestDispatcher(VIEW)
