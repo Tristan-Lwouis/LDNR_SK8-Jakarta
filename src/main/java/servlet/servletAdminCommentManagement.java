@@ -4,12 +4,17 @@
  */
 package servlet;
 
+import entities.Comment;
+import entities.Trick;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Collection;
+import services.CommentService;
+import services.TrickService;
 
 /**
  *
@@ -22,6 +27,11 @@ public class servletAdminCommentManagement extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        CommentService commentService = new CommentService();
+        Collection<Comment> comments = commentService.list();
+        req.setAttribute("comments", comments);
+
         this.getServletContext()
                 .getRequestDispatcher(VIEW)
                 .forward(req, resp);
@@ -30,6 +40,37 @@ public class servletAdminCommentManagement extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+
+        String action = req.getParameter("action");
+        if ("validate".equals(action)) {
+            String idStr = req.getParameter("id");
+            if (idStr != null) {
+                try {
+//                    int id = Integer.parseInt(idStr);
+//                    CommentService commentService = new CommentService();
+//                    commentService.delete(id); // supprime l'article en DB
+                } catch (NumberFormatException e) {
+                    // gérer l'erreur si id invalide
+                    req.setAttribute("error", "Identifiant invalide");
+                }
+            }
+        }
+
+        if ("delete".equals(action)) {
+            String idStr = req.getParameter("id");
+            if (idStr != null) {
+                try {
+                    int id = Integer.parseInt(idStr);
+                    CommentService commentService = new CommentService();
+                    commentService.delete(id); // supprime l'utilisateur en DB
+                } catch (NumberFormatException e) {
+                    req.setAttribute("error", "Identifiant invalide");
+                }
+            }
+        }
+
+        // Après suppression, rediriger vers la liste des articles
+        resp.sendRedirect(req.getContextPath() + "/admin"); // recharge la page admin
 
     }
 

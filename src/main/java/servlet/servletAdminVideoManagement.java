@@ -4,12 +4,18 @@
  */
 package servlet;
 
+import entities.Trick;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import services.Service;
+import services.TrickService;
 
 /**
  *
@@ -22,6 +28,11 @@ public class servletAdminVideoManagement extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        TrickService trickService = new TrickService();
+        Collection<Trick> tricks = trickService.list();
+        req.setAttribute("tricks", tricks);
+
         this.getServletContext()
                 .getRequestDispatcher(VIEW)
                 .forward(req, resp);
@@ -30,6 +41,21 @@ public class servletAdminVideoManagement extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+
+            String idStr = req.getParameter("id");
+            if (idStr != null) {
+                try {
+                    int id = Integer.parseInt(idStr);
+                    TrickService trickService = new TrickService();
+                    trickService.delete(id); // supprime la video en DB
+                } catch (NumberFormatException e) {
+                    // gérer l'erreur si id invalide
+                    req.setAttribute("error", "Identifiant invalide");
+                }
+        }
+
+        // Après suppression, rediriger vers la liste des articles
+        resp.sendRedirect(req.getContextPath() + "/admin/video-management"); // recharge la page admin
 
     }
 }

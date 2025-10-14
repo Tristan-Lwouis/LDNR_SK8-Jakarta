@@ -28,10 +28,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach items="${requestScope.skater}" var="skater">
+                    <c:forEach items="${requestScope.skaters}" var="skater">
+                        <c:if test="${skater.statusSkater == 1}">
                         <tr>
                             <td>${skater.pseudo}</td>
-                            <td>${skater.mail}</td>
+                            <td>${skater.email}</td>
                             <td>
                                 <form action="<c:url value="/admin/profile-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${skater.id_skater}">
@@ -39,6 +40,7 @@
                                 </form>
                             </td>
                         </tr>
+                        </c:if>
                     </c:forEach>
                 </tbody>
             </table>
@@ -53,10 +55,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach items="${requestScope.skater}" var="skater">
+                    <c:forEach items="${requestScope.skaters}" var="skater">
                         <tr>
                             <td>${skater.pseudo}</td>
-                            <td>${skater.mail}</td>
+                            <td>${skater.email}</td>
                             <td>
                                 <form action="<c:url value="/admin/profile-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${skater.id_skater}">

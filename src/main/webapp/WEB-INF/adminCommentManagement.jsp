@@ -30,24 +30,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach items="${requestScope.comment}" var="comment">
+                    <c:forEach items="${requestScope.comments}" var="comment">
+                        <c:if test="${comment.statusCom == 1}">
                         <tr>
-                            <td>${skater.pseudo}</td>
-                            <td>${skater.mail}</td>
+                            <td>${comment.id_skater}</td>
+                            <td>${comment.id_skater}</td>
                             <td>${comment.content}</td>
                             <td>
                                 <form action="<c:url value="/admin/comment-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${comment.id_comment}">
+                                    <input type="hidden" name="action" value="validate">
                                     <button type="submit">Valider</button>
                                 </form>
                             </td>
                             <td>
                                 <form action="<c:url value="/admin/comment-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${comment.id_comment}">
+                                    <input type="hidden" name="action" value="delete">
                                     <button type="submit">Supprimer</button>
                                 </form>
                             </td>
                         </tr>
+                        </c:if>
                     </c:forEach>
                 </tbody>
             </table>
