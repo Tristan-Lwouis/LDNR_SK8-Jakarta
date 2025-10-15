@@ -90,7 +90,14 @@
                 </div>
             </form>
         </section>
+        <section>
+            <div class="posterUnNouveauTrick">
+                <a class="btn btnprimary articleItemButton"
+                   href="<c:url value="/profile/newTrick"/>">PoSteR un NouVeaU TriCK !</a>
+            </div>
+        </section>
     </main>
+                
         <!-- Section mes vidéos -->
     <section class="lastArticleTitle">
         <h2>MeS viDé0s : [3]</h2>
