@@ -85,8 +85,8 @@
                     <span class="form-help">${requestScope.checker.errors.confirmPassword}</span>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btnprimary">Mettre à jour</button>
-                    <button type="reset" class="btn btnghost">Annuler</button>
+                    <button type="submit" class="btn btnprimary">METTRE À JOUR</button>
+                    <button type="reset" class="btn btnghost">ANNULER</button>
                 </div>
             </form>
         </section>
