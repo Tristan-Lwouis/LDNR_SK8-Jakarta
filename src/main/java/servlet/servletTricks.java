@@ -35,7 +35,7 @@ public class servletTricks extends HttpServlet{
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        long idTrick = 2; // fijamos el trick que queremos probar test avec celui là tant que pas de lien home
+        long idTrick = 3; // fijamos el trick que queremos probar test avec celui là tant que pas de lien home
 //faire l'affichage sur home et quand c'est fait décommenter la prochaine ligne et commenter le idTrick=2
 
         //convertir une String en int

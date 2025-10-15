@@ -25,8 +25,8 @@
                                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                             </div>
                             <div class="videoInfo">
-                                    <h3 class="title">SuperTricks - Holy no grind</h3>
-                                    <p class="author">Joe Jordison</p>                            
+                                    <h3 class="title">${trick.title}</h3>
+                                    <p class="author">Un sup3r sk8ter :)</p>                         
                             </div>
                         
                             <!-- Actions (likes / notes) -->
