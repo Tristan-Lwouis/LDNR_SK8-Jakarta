@@ -65,13 +65,17 @@ public class SkaterService extends Service<Skater> {
 
     @Override
     public void update(Skater obj) throws RuntimeException {
+
+        // Hashage du mot de passe
+        String hashPwd = BCrypt.hashpw(obj.getPassword(), BCrypt.gensalt(12));
+
         try {
             String sql = "UPDATE skater SET pseudo=?, email=?, password=?, imageUrl=?, statusSkater=? "
                     + "WHERE id_skater=?";
             var stmt = connection.prepareStatement(sql);
             stmt.setString(1, obj.getPseudo());
             stmt.setString(2, obj.getEmail());
-            stmt.setString(3, obj.getPassword());
+            stmt.setString(3, hashPwd);
             stmt.setString(4, obj.getImageUrl());
             stmt.setInt(5, obj.getStatusSkater());
             stmt.setLong(6, obj.getId_skater());
