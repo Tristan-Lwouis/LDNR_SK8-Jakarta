@@ -17,10 +17,10 @@
         <main class="auth-page">
             <h1>InScRiPtIon</h1>
             <section class="card">
-                <img id="cross" src="${pageContext.request.contextPath}/assets/image/Cross.png" alt="cross">
-                <img id="arrow" src="${pageContext.request.contextPath}/assets/image/arrow.png" alt="arrow">
+                <img id="cross" src="/assets/image/Cross.png" alt="cross">
+                <img id="arrow" src="/assets/image/arrow.png" alt="arrow">
 
-                <form class="form" action="${pageContext.request.contextPath}/public/signup" method="post" novalidate>
+                <form class="form" action="/public/signup" method="post">
                     <div class="formLabelInput">
                         <label for="pseudo">Psuedo</label>
                         <input id="pseudo" name="pseudo" type="text" placeholder="Ton blaze" value="<c:out value="${requestScope.data.pseudo}"/>" required>
@@ -43,7 +43,7 @@
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="btn btnprimary">Créer mon compte</button>
-                        <a class="btn btnghost" href="./login.html">J’ai déjà un compte</a>
+                        <button type="reset" class="btn btnprimary">Annuler</button>
                     </div>
                 </form>
                 <c:if test="${not empty success}">
