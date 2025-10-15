@@ -25,7 +25,7 @@
                         Les autres skaters votent, commentent, valident… ou descendent ton trick sans pitié.
                         À la fin du mois, seuls les plus chauds gardent leur place dans le Top 3.</p>
                     <div class="trick-post">
-                        <a class="btn btnghost" href="./newTrick.html">POSTER UN TRICK !</a>
+                        <a class="btn btnghost" href="./profile/newTrick">POSTER UN TRICK !</a>
                         <span class="form-help"> Tu dois être connecté pour poster un trick 🔥</span>
                     </div>
                 </div>
