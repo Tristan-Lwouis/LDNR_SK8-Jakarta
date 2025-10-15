@@ -25,8 +25,16 @@
                         Les autres skaters votent, commentent, valident… ou descendent ton trick sans pitié.
                         À la fin du mois, seuls les plus chauds gardent leur place dans le Top 3.</p>
                     <div class="trick-post">
-                        <a class="btn btnghost" href="./profile/newTrick">POSTER UN TRICK !</a>
-                        <span class="form-help"> Tu dois être connecté pour poster un trick 🔥</span>
+                        <c:choose>
+                            <%-- Ce qui n'apparaît que lorsqu'on est déconnecté --%>
+                            <c:when test="${empty sessionScope.skater}">
+                                <span class="form-help"> Tu dois être connecté si tu veux poster un trick 🔥</span>
+                            </c:when>
+                            <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
+                            <c:otherwise>
+                                <a class="btn btnghost" href="<c:url value="/profile/newTrick"/>">POSTER UN TRICK !</a>
+                            </c:otherwise>
+                        </c:choose>
                     </div>
                 </div>
                 <section class="month-video">
