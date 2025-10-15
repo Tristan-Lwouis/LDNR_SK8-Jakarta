@@ -43,19 +43,19 @@ public class SignUpChecker {
 
         // Validations
         if (pseudo == null || pseudo.isBlank()) {
-            errors.put("pseudo", "Le pseudo est obligatoire.");
+            errors.put("pseudo", "Le pseudo est obligatoire");
         }
 
         if (email == null || !email.contains("@")) {
-            errors.put("email", "L'email doit contenir '@'.");
+            errors.put("email", "L'email doit contenir '@'");
         }
 
         if (password == null || password.length() < 3) {
-            errors.put("password", "Le mot de passe doit contenir au moins 3 caractères.");
+            errors.put("password", "Le mot de passe doit contenir au moins 3 caractères");
         }
 
         if (confirm == null || !confirm.equals(password)) {
-            errors.put("confirm", "La confirmation doit être identique au mot de passe.");
+            errors.put("confirm", "La confirmation doit être identique au mot de passe");
         }
 
         // Email déjà existant ou désactivé ===
@@ -66,17 +66,17 @@ public class SignUpChecker {
         System.out.println("DEBUG EMAIL EXISTANT -> status: " + existing.getStatusSkater());
 
         if (existing.getStatusSkater() == 2) {
-            errors.put("email", "⚠️ Ce compte a été désactivé par l’administrateur. Inscription impossible.");
+            errors.put("email", "⚠️ Ce compte a été désactivé par l’administrateur. Inscription impossible !");
             //System.out.println("DEBUG ERREUR AJOUTÉE -> " + errors);
             return; // arreter la validation ici
         } else {
-            errors.put("email", "Un compte avec cet email existe déjà.");
+            errors.put("email", "Un compte avec cet email existe déjà");
             //System.out.println("DEBUG ERREUR AJOUTÉE -> " + errors);
             return;
         }
     }
 
-   
+
 
 
     }

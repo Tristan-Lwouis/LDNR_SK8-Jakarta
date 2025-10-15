@@ -16,11 +16,11 @@
         <form class="form" action="#" method="post" novalidate>
             <div class="formLabelInput">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" placeholder="tony-hawk@proskater.com" required>
+                <input id="email" name="email" type="text" placeholder="tony-hawk@proskater.com">
             </div>
             <div class="formLabelInput">
                 <label for="password">Mot de passe</label>
-                <input id="password" name="password" type="password" placeholder="••••••••" required>
+                <input id="password" name="password" type="password" placeholder="••••••••">
             </div>
             <div class="form-actions">
                 <button type="submit" class="btn btnprimary">SE CONNECTER</button>
