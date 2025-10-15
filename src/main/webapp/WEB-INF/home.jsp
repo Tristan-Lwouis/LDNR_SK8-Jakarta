@@ -175,7 +175,7 @@
                                         consequuntur
                                         officia. Iure, pariatur.</p>
                                     <a class="btn btnprimary articleItemButton"
-                                        href="lienVersLaPageDuTrick">VOIR PLUS !</a>
+                                        href="<c:url value="/public/tricks?id=${trick.id}"/>">VOIR PLUS !</a>
                                 </div>
                             </div>
                         </article>

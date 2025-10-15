@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -104,4 +105,18 @@ public class CommentService extends Service<Comment> {
         return comments;
     }
 
+    public Collection<Comment> listByTrick(long trickId) throws RuntimeException {
+        ArrayList<Comment> list = new ArrayList<>();
+        String sql = "SELECT * FROM " + table + " WHERE id_trick=?";
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setLong(1, trickId);
+            var rs = stmt.executeQuery();
+            while (rs.next()) {
+                list.add(createInstance(rs));
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return list;
+    }
 }
