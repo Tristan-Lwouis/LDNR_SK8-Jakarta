@@ -4,6 +4,7 @@
  */
 package servlet;
 
+import entities.Skater;
 import entities.Trick;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,10 +12,11 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
-import services.Service;
+import java.util.Map;
+import services.SkaterService;
 import services.TrickService;
 
 /**
@@ -30,8 +32,18 @@ public class servletAdminVideoManagement extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
         TrickService trickService = new TrickService();
+        SkaterService skaterService = new SkaterService();
+
         Collection<Trick> tricks = trickService.list();
+        Collection<Skater> skaters = skaterService.list();
+
+        Map<Long, String> skaterMap = new HashMap<>();
+        for (Skater s : skaters) {
+            skaterMap.put(s.getId_skater(), s.getPseudo());
+        }
+
         req.setAttribute("tricks", tricks);
+        req.setAttribute("skaterMap", skaterMap);
 
         this.getServletContext()
                 .getRequestDispatcher(VIEW)
