@@ -40,14 +40,14 @@
                                 <form action="<c:url value="/admin/comment-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${comment.id_comment}">
                                     <input type="hidden" name="action" value="validate">
-                                    <button type="submit">Valider</button>
+                                    <button class="btn btnghost" type="submit">Valider</button>
                                 </form>
                             </td>
                             <td>
                                 <form action="<c:url value="/admin/comment-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${comment.id_comment}">
                                     <input type="hidden" name="action" value="delete">
-                                    <button type="submit">Supprimer</button>
+                                    <button class="btn btnghost" type="submit">Supprimer</button>
                                 </form>
                             </td>
                         </tr>

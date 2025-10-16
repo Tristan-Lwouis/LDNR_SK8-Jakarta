@@ -36,7 +36,7 @@
                             <td>
                                 <form action="<c:url value="/admin/video-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${trick.id_trick}">
-                                    <button type="submit">Supprimer</button>
+                                    <button class="btn btnghost" type="submit">Supprimer</button>
                                 </form>
                             </td>
                         </tr>
