@@ -28,7 +28,7 @@
                         <c:choose>
                             <%-- Ce qui n'apparaît que lorsqu'on est déconnecté --%>
                             <c:when test="${empty sessionScope.skater}">
-                                <span class="form-help"> Tu dois être connecté si tu veux poster un trick 🔥</span>
+                                <span class="posterTrick form-help"> Tu dois être connecté si tu veux poster un trick 🔥</span>
                             </c:when>
                             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
                             <c:otherwise>

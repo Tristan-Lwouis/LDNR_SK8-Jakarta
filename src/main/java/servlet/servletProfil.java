@@ -115,11 +115,13 @@ public class servletProfil extends HttpServlet{
                 skaterService.update(skater);
 
                 //message
-                req.setAttribute("message", "Votre mot de passe a bien été mis à jour.");
+                req.setAttribute("success", "✅ Votre mot de passe a bien été mis à jour !");
                 System.out.println("mdp mis à jour");
 
-                // rediriger vers la page profile
-                resp.sendRedirect(req.getContextPath() + "/profile");
+                // r&afficher la page profile
+                this.getServletContext()
+                        .getRequestDispatcher(VIEW)
+                        .forward(req, resp);
 
             } else { // Formulaire refusé.
                 System.out.println("formulaire a été refusé");

@@ -4,6 +4,10 @@
 
 <head>
     <title>Home SK'8</title>
+    <c:if test="${not empty success}">
+        <meta http-equiv="refresh" content="4;<c:url value="/profile"/>">
+    </c:if>
+    
     <%@include file="jspf/headContent.jspf" %>
 </head>
 <body>
@@ -90,6 +94,9 @@
                     <button type="submit" class="btn btnprimary" name="formMdpChange" value="mdpChange">METTRE À JOUR</button>
                     <button type="reset" class="btn btnghost">ANNULER</button>
                 </div>
+                <c:if test="${not empty success}">
+                    <p class="success">${success}</p>
+                </c:if>
             </form>
         </section>
         <section>

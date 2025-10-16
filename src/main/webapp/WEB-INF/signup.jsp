@@ -9,7 +9,9 @@
 <html lang="fr">
     <head>
         <title>SignUp</title>
-
+        <c:if test="${not empty success}">
+            <meta http-equiv="refresh" content="4;<c:url value="/public/signup"/>">
+        </c:if>
         <%@include file="jspf/headContent.jspf" %>
     </head>
     <body>

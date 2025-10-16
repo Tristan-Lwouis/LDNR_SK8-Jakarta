@@ -8,6 +8,9 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
+        <c:if test="${not empty success}">
+            <meta http-equiv="refresh" content="4;<c:url value="/profile/newTrick"/>">
+        </c:if>
         <title>Poster un Trick • SK'8</title>
         <%@include file="jspf/headContent.jspf" %>
     </head>
@@ -39,6 +42,9 @@
                         <button type="reset" class="btn btnghost">Annuler</button>
                     </div>
                 </form>
+                <c:if test="${not empty success}">
+                    <p class="success">${success}</p>
+                </c:if>
             </section>
         </main>
         <%@include file="jspf/footer.jspf" %>
