@@ -18,7 +18,7 @@
         <a class="btn btnghost" href="/SK8/admin/comment-management">Commentaires</a>
         <a class="btn btnghost" href="/SK8/admin/profile-management">Skaters</a>
         <h1>Liste des vidéos postées:</h1>
-            <table border="1" cellpadding="5" cellspacing="0">
+            <table>
                 <thead>
                     <tr>
                         <th>Titre</th>
