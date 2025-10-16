@@ -55,6 +55,7 @@ public class servletSignUp extends HttpServlet{
             skater.setEmail(email);
             skater.setPassword(password);
             skater.setStatusSkater(0);  //valeur par defaut
+            skater.setImageUrl("./WEB-INF/assets/image/img-logo.png"); // avatar par défaut
 
             //Les mettre en BDD
             SkaterService skaterService=new SkaterService();
