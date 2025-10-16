@@ -109,6 +109,8 @@ public class VoteService {
 
                     hashMapVote.put(id_trick, new int[]{ up, down });
                 }
+            } catch (SQLException u) {
+                throw new RuntimeException(u.getMessage(), u);
             }
         }
 
@@ -129,7 +131,7 @@ public class VoteService {
         }
     }
 
-    public void attachAlreadyVoted(ArrayList<Trick> tricks, boolean voteValue) throws SQLException {
+    public void attachAlreadyVoted(ArrayList<Trick> tricks, boolean voteValue, long currentSkater) throws SQLException {
         // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
         ArrayList<Long> ids = new ArrayList<>();
         for (Trick trick : tricks) {
@@ -145,6 +147,29 @@ public class VoteService {
 
         //Construction d'une méga requête sql
         String sql = "SELECT id_trick, voteValue FROM vote WHERE id_skater = ? AND id_trick IN (" + query + ");";
+        ArrayList<Long> AlreadyVoted = new ArrayList<Long>();
+
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setLong(1, currentSkater);
+
+            int i = 1;
+            for (Long id : ids) stmt.setLong(i++, id);
+
+            try (var rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    long id_trick = rs.getLong("id_trick");
+                    AlreadyVoted.add(id_trick);
+                }
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex.getMessage(), ex);
+            }
+        }
+
+        for (Trick trick : tricks) {
+            if(AlreadyVoted.contains(trick.getId_trick())){
+                trick.
+            }
+        }
     }
 
 }
