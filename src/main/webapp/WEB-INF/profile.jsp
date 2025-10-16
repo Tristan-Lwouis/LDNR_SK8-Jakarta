@@ -31,9 +31,11 @@
                         <span>Email :</span>
                         <span>${sessionScope.skater.email}</span>
                     </div>
-                    <div>
-                        <button type="button" class="btn btnprimary" id="desactivate">DÉSACTIVER MON PROFIL</button>
-                    </div>
+                    <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post" name="btnDesactivate" value="desactivateValue">
+                        <div>
+                            <button type="submit" class="btn btnprimary" id="desactivate">DÉSACTIVER MON PROFIL</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -66,7 +68,7 @@
         <!-- Section Modification du mot de passe -->
         <section class="card">
             <h2>m0difier le Mot De PasSe</h2>
-            <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post">
+            <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post" name="formMdpChange" value="mdpChange">
                 <div class="formLabelInput">
                     <label for="current-password">Mot de passe actuel</label>
                     <input id="current-password" name="current-password" type="password" placeholder="••••••••">
