@@ -25,7 +25,7 @@
                         Les autres skaters votent, commentent, valident… ou descendent ton trick sans pitié.
                         À la fin du mois, seuls les plus chauds gardent leur place dans le Top 3.</p>
                     <div class="trick-post">
-                        <a class="btn btnghost" href="./newTrick.html">POSTER UN TRICK !</a>
+                        <a class="btn btnghost" href="./profile/newTrick">POSTER UN TRICK !</a>
                         <span class="form-help"> Tu dois être connecté pour poster un trick 🔥</span>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                                 </div>
 
                                 <div class="actions">
-                                    <button>👍 <span>0</span></button>
+                                    <button>👍 <span>${trick.videoUrl}</span></button>
                                     <button>👎 <span>0</span></button>
                                     <!-- Valeur a calculer en java -->
                                     <span>8</span><span>/ 10</span>
@@ -154,7 +154,7 @@
                                     <p>${trick.description}</p>
                                     <%-- todo : lien vers la page de la video avec un parametre dans l'URL !--%>
                                     <c:url var="trickUrl" value="/public/trick">
-                                        <c:param name="id" value="${trick.skater.id_skater}" />
+                                        <c:param name="id" value="${trick.id_trick}" />
                                     </c:url>
                                     <a class="btn btn-primary articleItemButton" href="${trickUrl}">
                                         VOIR PLUS !

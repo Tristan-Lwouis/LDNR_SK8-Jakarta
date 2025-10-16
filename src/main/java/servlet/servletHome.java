@@ -22,7 +22,9 @@ public class servletHome extends HttpServlet {
 
         try {
             ArrayList<Trick> monthTrick = ServiceFactory.getTrickService().getMonthTricks();
-            // Ajout dans la requête pour que la JSP puisse l'utiliser
+            /*todo : initialiser un hashmap (sans doublon ?) de tous les id_trick et pour chacun d'entre eux comptabiliser les true et false
+            *  -> A faire dans voteService avec une fonction qui prend la monthTrick en entrée */
+        // Ajout dans la requête pour que la JSP puisse l'utiliser
             req.setAttribute("monthTrick", monthTrick);
         } catch (SQLException e) {
             throw new RuntimeException(e);

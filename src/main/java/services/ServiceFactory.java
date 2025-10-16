@@ -18,5 +18,7 @@ public class ServiceFactory {
         return new CommentService();
     }
 
+    public static  VoteService getVoteService() { return new VoteService();}
+
 
 }

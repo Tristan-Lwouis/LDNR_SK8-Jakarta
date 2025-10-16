@@ -22,6 +22,9 @@ public class Trick extends Entity {
     private Long id_skater;
     //todo : es ce que le "format" Date.sql correspond a ce qu'on a besoin ?
     private Date creationDate;
+    //Attributs qui ne sont pas dans la BDD (oui on aurait du faire des DTO)
+    private int upVotes;
+    private int downVotes;
 
     @Override
     public Long getId() {
@@ -81,8 +84,28 @@ public class Trick extends Entity {
         this.creationDate = creationDate;
     }
 
+    public int getUpVotes() {
+        return upVotes;
+    }
+
+    public void setUpVotes(int upVotes) {
+        this.upVotes = upVotes;
+    }
+
+    public int getDownVotes() {
+        return downVotes;
+    }
+
+    public void setDownVotes(int downVotes) {
+        this.downVotes = downVotes;
+    }
+
     public Skater getSkater() {
         return ServiceFactory.getSkaterService().read(id_skater);
+    }
+
+    public int getVoteUp() {
+        return ServiceFactory.getVoteService().nbVoteByTrick(true, id_trick);
     }
 
     @Override
