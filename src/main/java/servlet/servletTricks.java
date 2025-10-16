@@ -16,7 +16,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import services.CommentService;
 import services.ServiceFactory;
 import services.SkaterService;
@@ -45,15 +47,28 @@ public class servletTricks extends HttpServlet{
         TrickService trickService = ServiceFactory.getTrickService();
         CommentService commentService = ServiceFactory.getCommentService();
 
+        SkaterService skaterService = new SkaterService();
+        Collection<Skater> skaters = skaterService.list();
+        Collection<Comment> comments = commentService.listByTrick(id);
+
+        Map<Long, String> skaterMapPseudo = new HashMap<>();
+        for (Skater s : skaters) {
+            skaterMapPseudo.put(s.getId_skater(), s.getPseudo());
+        }
+
+        Map<Long, String> skaterMapImage = new HashMap<>();
+        for (Skater s : skaters) {
+            skaterMapImage.put(s.getId_skater(), s.getImageUrl());
+        }
+
         //mettre les données dans le nouveau trick
         Trick myTrick = trickService.read(id);
 
-        //récupération de la liste des commentaires via une méthode spécifiquement créée dans le service
-        var comments = commentService.listByTrick(id);
-
         //passer le nouveau trick et la liste des comments à la JSP
-        req.setAttribute("trick", myTrick);
         req.setAttribute("comments", comments);
+        req.setAttribute("skaterMapPseudo", skaterMapPseudo);
+        req.setAttribute("skaterMapImage", skaterMapImage);
+        req.setAttribute("trick", myTrick);
 
         //appel de la vue
         this.getServletContext()
@@ -66,6 +81,49 @@ public class servletTricks extends HttpServlet{
             throws ServletException, IOException {
 
         String action = req.getParameter("action");
+
+        // bouton d'envoi de commentaire
+        if ("addComment".equals(action)) {
+            String idStr = req.getParameter("id");
+            String content = req.getParameter("comment");
+
+            if (idStr != null && content != null && !content.trim().isEmpty()) {
+                try {
+                    int trickId = Integer.parseInt(idStr);
+
+                    // Récupère le skater connecté
+                    Skater currentSkater = (Skater) req.getSession().getAttribute("skater");
+
+                    // Crée un nouveau commentaire
+                    Comment comment = new Comment();
+                    comment.setContent(content);
+                    comment.setStatusCom(0);
+                    comment.setId_trick(trickId);
+                    comment.setId_skater(currentSkater.getId_skater());
+
+                    // Sauvegarde dans la base
+                    CommentService commentService = new CommentService();
+                    commentService.create(comment);
+
+                    resp.sendRedirect(req.getContextPath() + "/public/tricks?id=" + trickId);
+                    return;
+
+                } catch (NumberFormatException e) {
+                    req.setAttribute("error", "Identifiant de trick invalide");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    req.setAttribute("error", "Une erreur est survenue lors de l'ajout du commentaire");
+                }
+            } else {
+                req.setAttribute("error", "Le commentaire ne peut pas être vide");
+            }
+
+            req.getRequestDispatcher("/WEB-INF/views/trick.jsp").forward(req, resp);
+        }
+
+
+
+        // bouton pour signaler un commentaire
         if ("report".equals(action)) {
             String idStr = req.getParameter("id");
             if (idStr != null) {
