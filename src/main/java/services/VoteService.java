@@ -167,7 +167,7 @@ public class VoteService {
 
         for (Trick trick : tricks) {
             if(AlreadyVoted.contains(trick.getId_trick())){
-                trick.
+                trick.setAlredyVoted(voteValue); manque le where voteValue = xxx dans la requete
             }
         }
     }

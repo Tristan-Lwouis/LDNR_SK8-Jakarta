@@ -25,6 +25,7 @@ public class Trick extends Entity {
     private Date creationDate;
     //Attributs qui ne sont pas dans la BDD (oui on aurait du faire des DTO)
     private Double[] vote = new Double[]{0d,0d,0d};
+    private int alredyVoted = 0;
 
     @Override
     public Long getId() {
@@ -127,6 +128,10 @@ public class Trick extends Entity {
 
     public double getCalculVote(){
         return vote[2];
+    }
+
+    public void setAlredyVoted(int voteStatus){
+        this.alredyVoted = voteStatus;
     }
 
     @Override
