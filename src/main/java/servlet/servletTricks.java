@@ -61,4 +61,33 @@ public class servletTricks extends HttpServlet{
             .forward(req, resp);
     }
 
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        String action = req.getParameter("action");
+        if ("report".equals(action)) {
+            String idStr = req.getParameter("id");
+            if (idStr != null) {
+                try {
+                    int id = Integer.parseInt(idStr);
+
+                    CommentService commentService = new CommentService();
+                    Comment comment = commentService.getCommentById(id);
+                    if (comment != null) {
+                        comment.setStatusCom(1); // on met le statut à 1
+                        commentService.persist(comment); // on met à jour dans la base
+                    } else {
+                        req.setAttribute("error", "Commentaire non trouvé");
+                    }
+
+                } catch (NumberFormatException e) {
+                    // gérer l'erreur si id invalide
+                    req.setAttribute("error", "Identifiant invalide");
+                }
+            }
+        }
+        // Après suppression, rediriger vers la liste des articles
+        resp.sendRedirect(req.getContextPath() + "/public/tricks"); // recharge la page du trick
+    }
 }

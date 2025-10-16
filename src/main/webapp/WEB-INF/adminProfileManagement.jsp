@@ -37,7 +37,7 @@
                                 <form action="<c:url value="/admin/profile-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${skater.id_skater}">
                                     <input type="hidden" name="action" value="reactivate">
-                                    <button type="submit">Ré-activer</button>
+                                    <button class="btn btnghost" type="submit">Ré-activer</button>
                                 </form>
                             </td>
                         </tr>
@@ -65,14 +65,14 @@
                                     <form action="<c:url value="/admin/profile-management"/>" method="post">
                                         <input type="hidden" id="id" name="id" value="${skater.id_skater}">
                                         <input type="hidden" name="action" value="desactivate">
-                                        <button type="submit">Désactiver</button>
+                                        <button class="btn btnghost" type="submit">Désactiver</button>
                                     </form>
                                 </td>
                                 <td>
                                     <form action="<c:url value="/admin/profile-management"/>" method="post">
                                         <input type="hidden" id="id" name="id" value="${skater.id_skater}">
                                         <input type="hidden" name="action" value="delete">
-                                        <button type="submit">Supprimer</button>
+                                        <button class="btn btnghost" type="submit">Supprimer</button>
                                     </form>
                                 </td>
                             </tr>

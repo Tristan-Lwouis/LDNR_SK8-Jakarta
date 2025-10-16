@@ -54,9 +54,16 @@
                 <div class="comments">
                     <h3>Commentaires :</h3>
                     <c:forEach var="com" items="${comments}">
-                        <div class="comment">
+                        <c:if test="${com.statusCom == 0}">
+                            <div class="comment">
                                 <p> ${com.content}</p>
-                        </div>
+                                <form action="<c:url value="/public/tricks"/>" method="post">
+                                    <input type="hidden" id="id" name="id" value="${com.id_comment}">
+                                    <input type="hidden" name="action" value="report">
+                                    <button class="btn btnghost" type="submit">Signaler</button>
+                                </form>
+                            </div>
+                        </c:if>
                     </c:forEach>
                     <c:if test="${empty comments}">
                         <p>Aucun commentaire pour ce trick pour le moment.</p>
