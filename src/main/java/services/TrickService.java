@@ -88,6 +88,21 @@ public class TrickService extends Service<Trick> {
         return monthTricks;
     }
 
+    public ArrayList<Trick> getListTricksBySkaterId(long idSkater) throws SQLException {
+        ArrayList<Trick> myTricks = new ArrayList<>();
+        String sql = "SELECT * FROM " + table + " WHERE id_skater=" + idSkater;
+        try (var stmt = connection.prepareStatement(sql)) {
+            var rs = stmt.executeQuery();
+            while (rs.next()) {
+                myTricks.add(createInstance(rs));
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
+        return myTricks;
+    }
+
+
     // Score sur 10 calculé pour un objet trick
     public double getScoreTrick(Trick obj) {
         int total = obj.getUpVotes() + obj.getDownVotes();
