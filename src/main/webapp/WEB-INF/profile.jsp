@@ -91,10 +91,12 @@
             </form>
         </section>
         <section>
-            <div class="posterUnNouveauTrick">
-                <a class="btn btnprimary articleItemButton"
-                   href="<c:url value="/profile/newTrick"/>">PoSteR un NouVeaU TriCK !</a>
-            </div>
+            <c:if test="${sessionScope.skater.id_skater != 1}">
+                <div class="posterUnNouveauTrick">
+                    <a class="btn btnprimary articleItemButton"
+                       href="<c:url value="/profile/newTrick"/>">PoSteR un NouVeaU TriCK !</a>
+                </div>
+            </c:if>
         </section>
     </main>
                 
