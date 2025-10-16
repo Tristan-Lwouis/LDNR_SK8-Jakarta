@@ -69,11 +69,13 @@ public class servletNewTrick extends HttpServlet {
             trickService.create(trick);
 
             //message
-            req.setAttribute("message", "Votre trick a bien été créé.");
+            req.setAttribute("success", "✅ Votre trick a bien été créé !");
             System.out.println("trick créé");
 
-            // rediriger vers la page de trick
-            resp.sendRedirect(req.getContextPath() + "/profile/newTrick");
+            // réafficher la vue de la page de trick
+            this.getServletContext()
+                    .getRequestDispatcher(VIEW)
+                    .forward(req, resp);
 
         } else { // Formulaire refusé.
             System.out.println("formulaire a été refusé");

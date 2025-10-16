@@ -61,11 +61,9 @@ public class servletSignUp extends HttpServlet{
             skaterService.create(skater);
 
             //skaterService.persist(skater);
-
-
             req.setAttribute("success", "✅ Données enregistrées avec succès !");
 
-        }
+         }
         //acceder au context depuis la servlet (sans accès hors la servlet)
         /*this.getServletContext()
                 .getRequestDispatcher("/WEB-INF/signup.jsp")
