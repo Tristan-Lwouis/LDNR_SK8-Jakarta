@@ -31,9 +31,11 @@
                         <span>Email :</span>
                         <span>${sessionScope.skater.email}</span>
                     </div>
-                    <div>
-                        <button type="button" class="btn btnprimary" id="desactivate">DÉSACTIVER MON PROFIL</button>
-                    </div>
+                    <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post">
+                        <div>
+                            <button type="submit" class="btn btnprimary" id="desactivate"  name="btnDesactivate" value="desactivateValue">DÉSACTIVER MON PROFIL</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -85,7 +87,7 @@
                     <span class="form-help">${requestScope.checker.errors.confirmPassword}</span>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btnprimary">METTRE À JOUR</button>
+                    <button type="submit" class="btn btnprimary" name="formMdpChange" value="mdpChange">METTRE À JOUR</button>
                     <button type="reset" class="btn btnghost">ANNULER</button>
                 </div>
             </form>

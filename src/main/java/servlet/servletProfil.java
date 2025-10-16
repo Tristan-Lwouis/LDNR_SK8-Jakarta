@@ -51,49 +51,89 @@ public class servletProfil extends HttpServlet{
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        //creer un checker
-        var checker = new ProfileChecker(req);
-        var isFormOk = checker.checkForm();
 
-        if (isFormOk) { // Formulaire accepté
+        System.out.println("Entre dans le doPost servlet profil");
+        //pour la désactivation du compte
+        String btnDesactivate = req.getParameter("btnDesactivate");
 
-            //Récupérer les données intéressantes pour modifier le skater du formulaire (cad le nouveau pwd)
-            var newPassword = req.getParameter("new-password");
+        System.out.println("Tjrs dans le doPost servlet profil");
 
-            //Créer un Service pour le skater
+        if ("desactivateValue".equals(btnDesactivate)) {
+
+            System.out.println("xxxxxxxxxxx");
+
             var skaterService = ServiceFactory.getSkaterService();
-
             //Récupérer la session et le skater en session
             var session = req.getSession();
             var skater = (Skater) session.getAttribute("skater");
 
-            //changer le mdp du skater en session
-            skater.setPassword(newPassword);
+            //changer le status du skater en session pour le mettre en désactiver
+            System.out.println("Avant setStatus" + skater);
+            skater.setStatusSkater(1);
+            System.out.println("Apres setStatus" + skater);
 
             //Les mettre en BDD grâce à un Service
             System.out.println("Le skater a été update en BDD" + skater);
             skaterService.update(skater);
 
             //message
-            req.setAttribute("message", "Votre mot de passe a bien été mis à jour.");
-            System.out.println("mdp mis à jour");
+            req.setAttribute("message", "Votre status a bien été mis à jour.");
+            System.out.println("status à jour");
 
-            // rediriger vers la page profile
-            resp.sendRedirect(req.getContextPath() + "/profile");
+            // invalider la session et rediriger vers la page profile
+            session.invalidate();
+            resp.sendRedirect(req.getContextPath() + "/");
 
-        } else { // Formulaire refusé.
-            System.out.println("formulaire a été refusé");
+        }
 
-            // Réafficher la vue en cas d'erreur
-            // Associer tout ça à notre requête
-            req.setAttribute("checker", checker);
+        //pour le changement de mdp
+        String formMdpChange = req.getParameter("formMdpChange");
 
-            //Erreurs dans le formulaire
-            req.setAttribute("message", "Il y a des erreurs dans votre formulaire.");
-            this.getServletContext()
-                    .getRequestDispatcher(VIEW)
-                    .forward(req, resp);
+        if ("mdpChange".equals(formMdpChange)) {
+
+            //creer un checker
+            var checker = new ProfileChecker(req);
+            var isFormOk = checker.checkForm();
+
+            if (isFormOk) { // Formulaire accepté
+
+                //Récupérer les données intéressantes pour modifier le skater du formulaire (cad le nouveau pwd)
+                var newPassword = req.getParameter("new-password");
+
+                //Créer un Service pour le skater
+                var skaterService = ServiceFactory.getSkaterService();
+
+                //Récupérer la session et le skater en session
+                var session = req.getSession();
+                var skater = (Skater) session.getAttribute("skater");
+
+                //changer le mdp du skater en session
+                skater.setPassword(newPassword);
+
+                //Les mettre en BDD grâce à un Service
+                System.out.println("Le skater a été update en BDD" + skater);
+                skaterService.update(skater);
+
+                //message
+                req.setAttribute("message", "Votre mot de passe a bien été mis à jour.");
+                System.out.println("mdp mis à jour");
+
+                // rediriger vers la page profile
+                resp.sendRedirect(req.getContextPath() + "/profile");
+
+            } else { // Formulaire refusé.
+                System.out.println("formulaire a été refusé");
+
+                // Réafficher la vue en cas d'erreur
+                // Associer tout ça à notre requête
+                req.setAttribute("checker", checker);
+
+                //Erreurs dans le formulaire
+                req.setAttribute("message", "Il y a des erreurs dans votre formulaire.");
+                this.getServletContext()
+                        .getRequestDispatcher(VIEW)
+                        .forward(req, resp);
+            }
         }
     }
-
 }
