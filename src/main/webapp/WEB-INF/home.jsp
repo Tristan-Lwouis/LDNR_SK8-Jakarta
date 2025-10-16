@@ -142,7 +142,7 @@
                                 <div class="actions">
                                     <c:if test="${sessionScope.skater != null}">
                                     <form action="<c:url value="/public/home"/>" method="post">
-                                        <input type="hidden" name="trick_id" value="${trick.id_trick}" />
+                                        <input type="hidden" name="trick_id" value="${trick.id_trick}"/>
 
                                         <button type="submit" name="vote" value="upvote" <c:if test="${sessionScope.skater.id_skater == trick.skater.id_skater}"> disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed" </c:if>>
                                                 👍<span>${trick.upVoteStr}</span>

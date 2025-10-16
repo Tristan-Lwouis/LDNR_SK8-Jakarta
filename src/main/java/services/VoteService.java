@@ -80,8 +80,6 @@ public class VoteService {
 
     public void attachVotesToTricks(ArrayList<Trick> tricks) throws SQLException {
 
-        if (tricks == null || tricks.isEmpty()) return;
-
         // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
         ArrayList<Long> ids = new ArrayList<>();
         for (Trick trick : tricks) {
@@ -131,8 +129,22 @@ public class VoteService {
         }
     }
 
-    public void attachAlreadyVoted(ArrayList<Trick> tricks) throws SQLException {
+    public void attachAlreadyVoted(ArrayList<Trick> tricks, boolean voteValue) throws SQLException {
+        // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
+        ArrayList<Long> ids = new ArrayList<>();
+        for (Trick trick : tricks) {
+            ids.add(trick.getId_trick());
+        }
+        // construction des query de la requete SQL (meme méthode que .toString())
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ids.size(); i++) {
+            if (i > 0) sb.append(",");
+            sb.append("?");
+        } // donne ?,?,?,... n fois ou j'ai un id_trick
+        String query = sb.toString();
 
+        //Construction d'une méga requête sql
+        String sql = "SELECT id_trick, voteValue FROM vote WHERE id_skater = ? AND id_trick IN (" + query + ");";
     }
 
 }
