@@ -2,6 +2,7 @@ package servlet;
 
 import checkers.ProfileChecker;
 import entities.Skater;
+import entities.Trick;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -9,7 +10,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import services.ServiceFactory;
+import services.SkaterService;
 
 @WebServlet(urlPatterns = "/profile")
 public class servletProfil extends HttpServlet{
@@ -19,6 +23,26 @@ public class servletProfil extends HttpServlet{
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
+        try {
+
+            //Récupérer la session
+            var session = req.getSession();
+            var skater = (Skater) session.getAttribute("skater");
+
+            //récupérer le service skater
+            var skaterService = ServiceFactory.getSkaterService();
+
+            //récupérer l'ID du user en session
+            long skaterID = skaterService.read(skater.getEmail()).getId();
+
+            //rechercher dans un tableau de tricks ceux correspondant au skater en session
+            ArrayList<Trick> myTricks = ServiceFactory.getTrickService().getListTricksBySkaterId(skaterID);
+
+            // Ajout dans la requête pour que la JSP puisse l'utiliser
+            req.setAttribute("myTrick", myTricks);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         //Afficher la vue
         this.getServletContext()
                 .getRequestDispatcher(VIEW)

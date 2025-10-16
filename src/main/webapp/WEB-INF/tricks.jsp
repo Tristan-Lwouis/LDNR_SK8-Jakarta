@@ -12,7 +12,7 @@
         <%@include file="jspf/header.jspf" %>
 
         <section>
-            <h1>TriCK DétAiL</h1>
+            <h1>${trick.title}</h1>
             <div class="lastArticles">
                 <article class="articleItem">
                     <div>
@@ -25,8 +25,7 @@
                                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                             </div>
                             <div class="videoInfo">
-                                    <h3 class="title">${trick.title}</h3>
-                                    <p class="author">Un sup3r sk8ter :)</p>                         
+                                    <p class="author">${trick.skater.pseudo}</p>                         
                             </div>
                         
                             <!-- Actions (likes / notes) -->
