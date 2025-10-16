@@ -116,7 +116,11 @@ nav {
     display: block;
     margin-top: 4px;
     font-size: 12px;
-    color: #000000;
+    color:#fe6665;
+}
+
+.posterTrick{
+    color:#000000;
 }
 
 /* BOUTONS */
