@@ -35,21 +35,21 @@ public class servletTricks extends HttpServlet{
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        long idTrick = 3; // fijamos el trick que queremos probar test avec celui là tant que pas de lien home
+        //    long idTrick = 3; // fijamos el trick que queremos probar test avec celui là tant que pas de lien home
 //faire l'affichage sur home et quand c'est fait décommenter la prochaine ligne et commenter le idTrick=2
 
         //convertir une String en int
-//        int id = Integer.parseInt(req.getParameter("id"));
+        int id = Integer.parseInt(req.getParameter("id"));
 
         //invoquer les services
         TrickService trickService = ServiceFactory.getTrickService();
         CommentService commentService = ServiceFactory.getCommentService();
 
         //mettre les données dans le nouveau trick
-        Trick myTrick = trickService.read(idTrick);
+        Trick myTrick = trickService.read(id);
 
         //récupération de la liste des commentaires via une méthode spécifiquement créée dans le service
-        var comments = commentService.listByTrick(idTrick);
+        var comments = commentService.listByTrick(id);
 
         //passer le nouveau trick et la liste des comments à la JSP
         req.setAttribute("trick", myTrick);
