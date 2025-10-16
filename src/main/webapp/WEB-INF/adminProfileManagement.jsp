@@ -57,7 +57,8 @@
                 </thead>
                 <tbody>
                     <c:forEach items="${requestScope.skaters}" var="skater">
-                        <c:if test="${skater.statusSkater == 0}">
+                        <--<!-- j'affiche tout les skateurs actifs sauf l'admin -->
+                        <c:if test="${skater.statusSkater == 0 && skater.id_skater != 1}"> 
                             <tr>
                                 <td>${skater.pseudo}</td>
                                 <td>${skater.email}</td>
