@@ -12,7 +12,7 @@
     <main>
         <h1 id="P404">404</h1>
         <div>
-            <img class="GIF" src="./assets/image/404.gif" alt="404 Not Found">
+            <img class="GIF" src="<c:url value="/assets/image/404.gif"/>" alt="404 Not Found">
             <h2 id="T404" >VoUs Etes PeRdU dAns LiMbes De l'inTerWeb...</h2>
             <a id="B404" class="btn btnprimary" href="/SK8">RETOUR A LA MAISON</a>
         </div>

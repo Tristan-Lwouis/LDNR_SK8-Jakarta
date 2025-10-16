@@ -14,7 +14,7 @@
             <main>
                 <img src="<c:url value="/assets/image/Wall.png"/>" alt="skate>r" id="wallpaper">
                 <div id="TextWelcome">
-                    <img id="fire" src="<c:url value="/assets/image/fire.png"/>" alt="fire">
+<%--                    <img id="fire" src="<c:url value="/assets/image/fire.png"/>" alt="fire">--%>
                     <h1>SK'8 - VIDEOBLOG</h1>
                     <p>Bienvenue sur SK'8, le blog de skate. Retrouvez les meilleurs articles et videos de skate
                         ! Partage

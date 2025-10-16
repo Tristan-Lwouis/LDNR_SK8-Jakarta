@@ -80,7 +80,7 @@ public class servletHome extends HttpServlet {
             }
         }
         this.getServletContext()
-                .getRequestDispatcher(req.getContextPath() + "/")
+                .getRequestDispatcher(VIEW)
                 .forward(req,resp);
     }
 }
