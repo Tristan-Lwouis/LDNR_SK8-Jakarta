@@ -18,6 +18,7 @@
                 <label for="email">Email</label>
                 <input id="email" name="email" type="text" placeholder="tony-hawk@proskater.com">
                 <span class="form-help">${requestScope.checker.errors.email}</span>
+                <span class="form-help">${requestScope.checker.errors.statusSkater}</span>
             </div>
             <div class="formLabelInput">
                 <label for="password">Mot de passe</label>

@@ -32,7 +32,9 @@
                             </c:when>
                             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
                             <c:otherwise>
-                                <a class="btn btnghost" href="<c:url value="/profile/newTrick"/>">POSTER UN TRICK !</a>
+                                <c:if test="${sessionScope.skater.id_skater != 1}">
+                                    <a class="btn btnghost" href="<c:url value='/profile/newTrick'/>">POSTER UN TRICK !</a>
+                                </c:if>
                             </c:otherwise>
                         </c:choose>
                     </div>
