@@ -48,23 +48,48 @@
                             <p>${trick.description}</p>
                         </c:if>
                     </div>  
-                </article>                            
+                </article>
+                
+                <!-- Bloc add commentaire -->
+                <div class="formLabelInput">
+                    <h3>Lâche ton com'</h3>
+
+                    <form action="<c:url value='/public/tricks' />" method="post">
+                        <textarea id="addComment" name="comment" rows="5" cols="60" placeholder="Écris ton commentaire ici..."></textarea>
+                        <input type="hidden" name="id" value="${trick.id_trick}">
+                        <input type="hidden" name="action" value="addComment">
+                        <button class="btn btnghost" type="submit">Ajouter</button>
+                    </form>
+                </div>
 
                 <!-- Bloc commentaires -->
                 <div class="comments">
                     <h3>Commentaires :</h3>
-                    <c:forEach var="com" items="${comments}">
-                        <c:if test="${com.statusCom == 0}">
-                            <div class="comment">
-                                <p> ${com.content}</p>
-                                <form action="<c:url value="/public/tricks"/>" method="post">
-                                    <input type="hidden" id="id" name="id" value="${com.id_comment}">
-                                    <input type="hidden" name="action" value="report">
-                                    <button class="btn btnghost" type="submit">Signaler</button>
-                                </form>
-                            </div>
-                        </c:if>
-                    </c:forEach>
+                    <table>
+                        <c:forEach var="com" items="${comments}">
+                            <c:if test="${com.statusCom == 0}">
+                                <tr>
+                                    <td>
+                                        <c:url var="imgUrl" value="${skaterMapImage[com.id_skater]}" />
+                                        <img src="${imgUrl}" alt="image de profil">
+                                    </td>
+                                    <td>${skaterMapPseudo[com.id_skater]}</td>
+                                    <td>
+                                        <div class="comment">
+                                            <p>${com.content}</p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <form action="<c:url value='/public/tricks' />" method="post">
+                                            <input type="hidden" id="id" name="id" value="${com.id_comment}">
+                                            <input type="hidden" name="action" value="report">
+                                            <button class="btn btnghost" type="submit">Signaler</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </c:if>
+                        </c:forEach>
+                    </table>
                     <c:if test="${empty comments}">
                         <p>Aucun commentaire pour ce trick pour le moment.</p>
                     </c:if>
