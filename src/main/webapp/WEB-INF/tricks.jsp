@@ -62,7 +62,7 @@
                     </form>
                 </div>
 
-                <!-- Bloc commentaires -->
+                <!-- Bloc liste commentaires -->
                 <div class="comments">
                     <h3>Commentaires :</h3>
                     <table>
@@ -71,7 +71,7 @@
                                 <tr>
                                     <td>
                                         <c:url var="imgUrl" value="${skaterMapImage[com.id_skater]}" />
-                                        <img src="${imgUrl}" alt="image de profil">
+                                        <img src="${imgUrl}" class="profile-pic" alt="image de profil">
                                     </td>
                                     <td>${skaterMapPseudo[com.id_skater]}</td>
                                     <td>
