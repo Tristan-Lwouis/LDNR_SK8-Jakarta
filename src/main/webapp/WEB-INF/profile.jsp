@@ -133,7 +133,7 @@
                         </div>
                         <div>
                             <div class="articleItemDescription">
-                                <h3 class="title" value="${trick.title}"></h3>
+                                <h3 class="title">${trick.title}</h3>
 
                                 <p>${trick.description}</p>
                                 <a class="btn btnprimary articleItemButton" href="<c:url value="/public/tricks?id=${trick.id_trick}"/>">VOIR PLUS !</a>
