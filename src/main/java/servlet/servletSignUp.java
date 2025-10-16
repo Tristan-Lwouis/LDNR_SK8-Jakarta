@@ -55,7 +55,7 @@ public class servletSignUp extends HttpServlet{
             skater.setEmail(email);
             skater.setPassword(password);
             skater.setStatusSkater(0);  //valeur par defaut
-            skater.setImageUrl("./WEB-INF/assets/image/img-logo.png"); // avatar par défaut
+            skater.setImageUrl("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fpreviews%2F021%2F986%2F108%2Fnon_2x%2Fbroken-skateboard-flat-vector.jpg&f=1&nofb=1&ipt=c2122fc9463c55fb0ba5c27b7db6f2a0ed2d9a735a54e663f5391cf23ad58a7e"); // avatar par défaut
 
             //Les mettre en BDD
             SkaterService skaterService=new SkaterService();
