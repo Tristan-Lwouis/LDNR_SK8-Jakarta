@@ -155,8 +155,8 @@ public class VoteService {
 
         // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
         ArrayList<Long> ids = new ArrayList<>();
-        for (Trick t : tricks) {
-            ids.add(t.getId_trick());
+        for (Trick trick : tricks) {
+            ids.add(trick.getId_trick());
         }
         // construction des query de la requete SQL (meme méthode que .toString())
         StringBuilder sb = new StringBuilder();
@@ -179,8 +179,25 @@ public class VoteService {
                     long id_trick = rs.getLong("id_trick");
                     int up = rs.getInt("up");
                     int down = rs.getInt("down");
+
                     hashMapVote.put(id_trick, new int[]{ up, down });
                 }
+            }
+        }
+
+        // Réinjecter dans chaque Trick en fonction de l'id
+        for (Trick trick : tricks) {
+            int[] vote = hashMapVote.get(trick.getId_trick());
+            //todo : pas nécessaire en théorie
+            if (vote == null){
+                trick.setUpVote(0);
+                trick.setDownVote(0);
+            } else {
+                trick.setUpVote(vote[0]);
+                trick.setDownVote(vote[1]);
+               double calcul = ServiceFactory.getTrickService().getScoreTrick(trick);
+               System.out.println("Calcul du trick : " + calcul);
+               trick.setCalculVote(calcul);
             }
         }
     }

@@ -89,12 +89,12 @@ public class TrickService extends Service<Trick> {
     }
 
     // Score sur 10 calculé pour un objet trick
-    public double getScoreTrick(Trick obj) {
-        int total = obj.getUpVotes() + obj.getDownVotes();
+    public double getScoreTrick(Trick trick) {
+        double total = trick.getUpVote() + trick.getDownVote();
         if (total == 0) {
             return 0;
         } else {
-            return (double) (obj.getUpVotes() * 10) / total;
+            return (double) (trick.getUpVote() * 10) / total;
         }
     }
 }

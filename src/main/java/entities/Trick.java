@@ -7,6 +7,7 @@ package entities;
 import services.ServiceFactory;
 
 import java.sql.Date;
+import java.util.Arrays;
 import java.util.Objects;
 
 /**
@@ -23,8 +24,7 @@ public class Trick extends Entity {
     //todo : es ce que le "format" Date.sql correspond a ce qu'on a besoin ?
     private Date creationDate;
     //Attributs qui ne sont pas dans la BDD (oui on aurait du faire des DTO)
-    private int upVotes;
-    private int downVotes;
+    private Double[] vote = new Double[]{0d,0d,0d};
 
     @Override
     public Long getId() {
@@ -84,28 +84,49 @@ public class Trick extends Entity {
         this.creationDate = creationDate;
     }
 
-    public int getUpVotes() {
-        return upVotes;
-    }
-
-    public void setUpVotes(int upVotes) {
-        this.upVotes = upVotes;
-    }
-
-    public int getDownVotes() {
-        return downVotes;
-    }
-
-    public void setDownVotes(int downVotes) {
-        this.downVotes = downVotes;
-    }
-
     public Skater getSkater() {
         return ServiceFactory.getSkaterService().read(id_skater);
     }
 
-    public int getVoteUp() {
-        return ServiceFactory.getVoteService().nbVoteByTrick(true, id_trick);
+    public double getUpVote() {
+        return vote[0];
+    }
+
+    public double getDownVote() {
+        return vote[1];
+    }
+
+    public String getUpVoteStr(){
+        return vote[0].toString();
+    }
+
+    public String getDownVoteStr(){
+        return vote[1].toString();
+    }
+
+    public void setUpVote(int voteUp) {
+        if (this.vote == null) {
+            this.vote = new Double[]{0d, 0d, 0d};
+        }
+        this.vote[0] = (double) voteUp;
+    }
+
+    public void setDownVote(int voteDown) {
+        if (this.vote == null) {
+            this.vote = new Double[]{0d, 0d, 0d};
+        }
+        this.vote[1] = (double) voteDown;
+    }
+
+    public void setCalculVote(double calculVote) {
+        if (this.vote == null) {
+            this.vote = new Double[]{0d, 0d, 0d};
+        }
+        this.vote[2] = calculVote;
+    }
+
+    public double getCalculVote(){
+        return vote[2];
     }
 
     @Override
@@ -159,6 +180,8 @@ public class Trick extends Entity {
         sb.append(", description=").append(description);
         sb.append(", videoUrl=").append(videoUrl);
         sb.append(", id_skater=").append(id_skater);
+        sb.append(", creationDate=").append(creationDate);
+        sb.append(", vote=").append(Arrays.toString(vote));
         sb.append('}');
         return sb.toString();
     }

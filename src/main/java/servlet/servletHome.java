@@ -19,13 +19,21 @@ public class servletHome extends HttpServlet {
     
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
+        System.out.println("Passage par le doGet de HOME");
         try {
             ArrayList<Trick> monthTrick = ServiceFactory.getTrickService().getMonthTricks();
+            ServiceFactory.getVoteService().attachVotesToTricks(monthTrick);
             /*todo : initialiser un hashmap (sans doublon ?) de tous les id_trick et pour chacun d'entre eux comptabiliser les true et false
             *  -> A faire dans voteService avec une fonction qui prend la monthTrick en entrée */
         // Ajout dans la requête pour que la JSP puisse l'utiliser
+            for (Trick trick : monthTrick) {
+                System.out.println("Down vote : " + trick.getDownVote());
+                System.out.println("TRICKS DANS HOME ⚠️⚠️⚠️" + trick);
+
+            }
+
             req.setAttribute("monthTrick", monthTrick);
+
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

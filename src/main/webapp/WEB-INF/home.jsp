@@ -140,10 +140,10 @@
                                 </div>
 
                                 <div class="actions">
-                                    <button>👍 <span>${trick.videoUrl}</span></button>
-                                    <button>👎 <span>0</span></button>
+                                    <button>👍 <span>${trick.upVoteStr}</span></button>
+                                    <button>👎 <span>${trick.downVoteStr}</span></button>
                                     <!-- Valeur a calculer en java -->
-                                    <span>8</span><span>/ 10</span>
+                                    <span>${trick.calculVote}</span><span>/ 10</span>
                                 </div>
                                 <div class="likebar">
                                     <div class="likebar-fill"></div>
