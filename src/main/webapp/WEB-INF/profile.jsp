@@ -31,9 +31,9 @@
                         <span>Email :</span>
                         <span>${sessionScope.skater.email}</span>
                     </div>
-                    <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post" name="btnDesactivate" value="desactivateValue">
+                    <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post">
                         <div>
-                            <button type="submit" class="btn btnprimary" id="desactivate">DÉSACTIVER MON PROFIL</button>
+                            <button type="submit" class="btn btnprimary" id="desactivate"  name="btnDesactivate" value="desactivateValue">DÉSACTIVER MON PROFIL</button>
                         </div>
                     </form>
                 </div>
@@ -68,7 +68,7 @@
         <!-- Section Modification du mot de passe -->
         <section class="card">
             <h2>m0difier le Mot De PasSe</h2>
-            <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post" name="formMdpChange" value="mdpChange">
+            <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post">
                 <div class="formLabelInput">
                     <label for="current-password">Mot de passe actuel</label>
                     <input id="current-password" name="current-password" type="password" placeholder="••••••••">
@@ -87,7 +87,7 @@
                     <span class="form-help">${requestScope.checker.errors.confirmPassword}</span>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btnprimary">METTRE À JOUR</button>
+                    <button type="submit" class="btn btnprimary" name="formMdpChange" value="mdpChange">METTRE À JOUR</button>
                     <button type="reset" class="btn btnghost">ANNULER</button>
                 </div>
             </form>
