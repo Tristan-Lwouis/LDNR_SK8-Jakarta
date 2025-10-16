@@ -12,9 +12,9 @@
         <body>
             <%@include file="jspf/header.jspf" %>
             <main>
-                <img src="./assets/image/Wall.png" alt="skate>r" id="wallpaper">
+                <img src="<c:url value="/assets/image/Wall.png"/>" alt="skate>r" id="wallpaper">
                 <div id="TextWelcome">
-                    <!-- <img id="fire" src="./assets/image/fire.png" alt="fire"> -->
+                    <img id="fire" src="<c:url value="/assets/image/fire.png"/>" alt="fire">
                     <h1>SK'8 - VIDEOBLOG</h1>
                     <p>Bienvenue sur SK'8, le blog de skate. Retrouvez les meilleurs articles et videos de skate
                         ! Partage
@@ -43,7 +43,7 @@
                         <!-- DEUXIEME VIDEO -->
                         <article class="videoCard notFirst">
                             <div class="crown">
-                                <img src="./assets/image/Crown.png" alt="crown">
+                                <img src="<c:url value="/assets/image/Crown.png"/>" alt="crown">
                                 <span class="rank">2#</span>
                             </div>
                             <div class="player">
@@ -72,7 +72,7 @@
                         <!-- PREMIERE VIDEO -->
                         <article class="videoCard">
                             <div class="crown">
-                                <img src="./assets/image/Crown.png" alt="crown">
+                                <img src="<c:url value="/assets/image/Crown.png"/>" alt="crown">
                                 <span class="rank">1#</span>
                             </div>
                             <div class="player">
@@ -98,7 +98,7 @@
                         <!-- TROISIEME VIDEO -->
                         <article class="videoCard notFirst">
                             <div class="crown">
-                                <img src="./assets/image/Crown.png" alt="crown">
+                                <img src="<c:url value="/assets/image/Crown.png"/>" alt="crown">
                                 <span class="rank">3#</span>
                             </div>
                             <div class="player">
@@ -131,7 +131,7 @@
 <%--                            <p>${requestScope.trick.name}</p>--%>
                         <article class="articleItem">
                             <div>
-                                <div class="player">
+                                <div class="player" >
                                     <iframe src="${trick.videoUrl}" title="Skate video"
                                         width="560" height="315" frameborder="0"
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -140,18 +140,31 @@
                                 </div>
 
                                 <div class="actions">
-                                    <button>👍 <span>${trick.upVoteStr}</span></button>
-                                    <button>👎 <span>${trick.downVoteStr}</span></button>
+                                    <c:if test="${sessionScope.skater != null}">
+                                    <form action="<c:url value="/public/home"/>" method="post">
+                                        <input type="hidden" name="trick_id" value="${trick.id_trick}" />
+
+                                        <button type="submit" name="vote" value="upvote" <c:if test="${sessionScope.skater.id_skater == trick.skater.id_skater}"> disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed" </c:if>>
+                                                👍<span>${trick.upVoteStr}</span>
+                                        </button>
+
+                                        <button type="submit" name="vote" value="downvote" <c:if test="${sessionScope.skater.id_skater == trick.skater.id_skater}">disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed"</c:if>>
+                                                👎 <span>${trick.downVoteStr}</span>
+                                        </button>
+                                    </form>
+                                    </c:if>
                                     <!-- Valeur a calculer en java -->
                                     <span>${trick.calculVote}</span><span>/ 10</span>
                                 </div>
                                 <div class="likebar">
-                                    <div class="likebar-fill"></div>
+                                    <div class="likebar-fill" style="width: ${trick.calculVote * 10}%"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="articleItemDescription">
                                     <h3 class="title">${trick.title}</h3>
+
+
                                     <%-- todo : lien vers la page de l'auteur de la video--%>
                                     <c:url var="profileUrl" value="/public/profile">
                                         <c:param name="id" value="${trick.skater.id_skater}" />

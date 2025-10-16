@@ -74,9 +74,11 @@
     left: 0;
     top: 0;
     bottom: 0;
-    width: 50%; /* a mettre à jour avec Java */
+    /*width: 50%; !* a mettre à jour avec Java *!*/
     background: linear-gradient(50deg, #020202 0%, #fe6665 100%);
 }
+
+.likebar-fill[data-fill]
 
 .notFirst {
     transform: translateY(100px);

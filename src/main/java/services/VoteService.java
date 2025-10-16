@@ -34,23 +34,15 @@ public class VoteService {
         return v;
     }
 
-    public void create(Vote obj) {
-        String sql = "INSERT INTO vote (vote, id_skater, id_trick)"
-                + " VALUES (?, ?, ?)";
+    public void create(long trick_id, long skater_id, boolean voteValue) throws SQLException {
+        String sql = "INSERT INTO vote (voteValue, id_skater, id_trick) VALUES (?, ?, ?)";
         try {
-            var stmt = connection.prepareStatement(
-                    sql, // Requête à exécuter
-                    Statement.RETURN_GENERATED_KEYS //récupérer la clé générée par la DB
-            );
-            stmt.setBoolean(1, obj.isVote());
-            stmt.setLong(2, obj.getId_skater());
-            stmt.setLong(3, obj.getId_trick());
+            var stmt = connection.prepareStatement(sql);
+            stmt.setBoolean(1, voteValue);
+            stmt.setLong(2, skater_id);
+            stmt.setLong(3, trick_id);
 
             stmt.executeUpdate();
-            ResultSet keys = stmt.getGeneratedKeys();
-            if (keys.first()) {
-                obj.setId_trick(keys.getLong(1));
-            }
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage(), ex);
         }
@@ -86,71 +78,8 @@ public class VoteService {
         }
     }
 
-    //retourne un Vote à partir de l'id d'un skater et celui d'un trick pour savoir s'il est + ou -
-    public Vote readByIdSkaterAndIdTrick(long id_skater, long id_trick) throws RuntimeException {
-        Vote obj = null;
-        String sql = "SELECT * FROM vote WHERE id_skater=? AND id_trick=?";
-        try (var stmt = connection.prepareStatement(sql)) {
-            stmt.setLong(1, id_skater);
-            stmt.setLong(2, id_trick);
-            var rs = stmt.executeQuery();
-            if (rs.first()) {
-                obj = createInstance(rs);
-            }
-        } catch (SQLException ex) {
-            throw new RuntimeException(ex.getMessage(), ex);
-        }
-        return obj;
-    }
-
-    public int countTotalByIdTrick(long id_trick) throws RuntimeException {
-        int count = 0;
-        String sql = "SELECT COUNT(*) AS total FROM vote WHERE id_trick=?";
-        try (var stmt = connection.prepareStatement(sql)) {
-            stmt.setLong(1, id_trick);
-            var rs = stmt.executeQuery();
-            if (rs.first()) {
-                count = rs.getInt("total");
-            }
-        } catch (SQLException ex) {
-            throw new RuntimeException(ex.getMessage(), ex);
-        }
-        return count;
-    }
-
-    //retourne un total de votes + à partir de l'id d'un trick en considérant true comme positif
-    public int countPositivesByIdTrick(long id_trick) throws RuntimeException {
-        int count = 0;
-        String sql = "SELECT COUNT(*) AS total FROM vote WHERE id_trick=? AND vote=TRUE";
-        try (var stmt = connection.prepareStatement(sql)) {;
-            stmt.setLong(1, id_trick);
-            var rs = stmt.executeQuery();
-            if (rs.first()) {
-                count = rs.getInt("total");
-            }
-        } catch (SQLException ex) {
-            throw new RuntimeException(ex.getMessage(), ex);
-        }
-        return count;
-    }
-
-    //retourne un total de votes + à partir de l'id d'un trick en considérant false comme negatif
-    public int countNegativesByIdTrick(long id_trick) throws RuntimeException {
-        int count = 0;
-        String sql = "SELECT COUNT(*) AS total FROM vote WHERE id_trick=? AND vote=FALSE";
-        try (var stmt = connection.prepareStatement(sql)) {;
-            stmt.setLong(1, id_trick);
-            var rs = stmt.executeQuery();
-            if (rs.first()) {
-                count = rs.getInt("total");
-            }
-        } catch (SQLException ex) {
-            throw new RuntimeException(ex.getMessage(), ex);
-        }
-        return count;
-    }
-
     public void attachVotesToTricks(ArrayList<Trick> tricks) throws SQLException {
+
         if (tricks == null || tricks.isEmpty()) return;
 
         // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
@@ -201,4 +130,9 @@ public class VoteService {
             }
         }
     }
+
+    public void attachAlreadyVoted(ArrayList<Trick> tricks) throws SQLException {
+
+    }
+
 }
