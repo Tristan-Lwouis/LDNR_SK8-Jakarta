@@ -32,7 +32,9 @@
                             </c:when>
                             <%--  Ce qui apparait lorsque l'utilisateur est connecté--%>
                             <c:otherwise>
-                                <a class="btn btnghost" href="<c:url value="/profile/newTrick"/>">POSTER UN TRICK !</a>
+                                <c:if test="${sessionScope.skater.id_skater != 1}">
+                                    <a class="btn btnghost" href="<c:url value='/profile/newTrick'/>">POSTER UN TRICK !</a>
+                                </c:if>
                             </c:otherwise>
                         </c:choose>
                     </div>
@@ -164,7 +166,7 @@
                                     <c:url var="trickUrl" value="/public/trick">
                                         <c:param name="id" value="${trick.id_trick}" />
                                     </c:url>
-                                    <a class="btn btn-primary articleItemButton" href="${trickUrl}">
+                                    <a class="btn btn-primary articleItemButton" href="<c:url value="/public/tricks?id=${trick.id_trick}"/>">
                                         VOIR PLUS !
                                     </a>
                                 </div>
