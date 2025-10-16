@@ -66,28 +66,38 @@
         <!-- Section Modification du mot de passe -->
         <section class="card">
             <h2>m0difier le Mot De PasSe</h2>
-            <form class="form" id="password-form">
+            <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post">
                 <div class="formLabelInput">
                     <label for="current-password">Mot de passe actuel</label>
-                    <input id="current-password" name="current-password" type="password" placeholder="••••••••"
-                           required>
+                    <input id="current-password" name="current-password" type="password" placeholder="••••••••">
+                    <span class="form-help">${requestScope.checker.errors.currentPassword}</span>
                 </div>
                 <div class="formLabelInput">
                     <label for="new-password">Nouveau mot de passe</label>
-                    <input id="new-password" name="new-password" type="password" placeholder="••••••••" required>
+                    <input id="new-password" name="new-password" type="password" placeholder="••••••••">
+                    <span class="form-help">${requestScope.checker.errors.newPasswordLength}</span> 
+                    <span class="form-help">${requestScope.checker.errors.newPassword}</span>
+                    
                 </div>
                 <div class="formLabelInput">
                     <label for="confirm-new-password">Confirmer le nouveau mot de passe</label>
-                    <input id="confirm-new-password" name="confirm-new-password" type="password" placeholder="••••••••"
-                           required>
+                    <input id="confirm-new-password" name="confirm-new-password" type="password" placeholder="••••••••">
+                    <span class="form-help">${requestScope.checker.errors.confirmPassword}</span>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btnprimary">Mettre à jour</button>
-                    <button type="button" class="btn btnghost" onclick="resetPasswordForm()">Annuler</button>
+                    <button type="submit" class="btn btnprimary">METTRE À JOUR</button>
+                    <button type="reset" class="btn btnghost">ANNULER</button>
                 </div>
             </form>
         </section>
+        <section>
+            <div class="posterUnNouveauTrick">
+                <a class="btn btnprimary articleItemButton"
+                   href="<c:url value="/profile/newTrick"/>">PoSteR un NouVeaU TriCK !</a>
+            </div>
+        </section>
     </main>
+                
         <!-- Section mes vidéos -->
     <section class="lastArticleTitle">
         <h2>MeS viDé0s : [3]</h2>

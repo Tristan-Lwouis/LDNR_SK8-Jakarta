@@ -1,5 +1,7 @@
 package servlet;
 
+import checkers.ProfileChecker;
+import entities.Skater;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -7,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import services.ServiceFactory;
 
 @WebServlet(urlPatterns = "/profile")
 public class servletProfil extends HttpServlet{
@@ -15,8 +18,58 @@ public class servletProfil extends HttpServlet{
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        //Afficher la vue
         this.getServletContext()
                 .getRequestDispatcher(VIEW)
                 .forward(req, resp);
     }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        //creer un checker
+        var checker = new ProfileChecker(req);
+        var isFormOk = checker.checkForm();
+
+        if (isFormOk) { // Formulaire accepté
+
+            //Récupérer les données intéressantes pour modifier le skater du formulaire (cad le nouveau pwd)
+            var newPassword = req.getParameter("new-password");
+
+            //Créer un Service pour le skater
+            var skaterService = ServiceFactory.getSkaterService();
+
+            //Récupérer la session et le skater en session
+            var session = req.getSession();
+            var skater = (Skater) session.getAttribute("skater");
+
+            //changer le mdp du skater en session
+            skater.setPassword(newPassword);
+
+            //Les mettre en BDD grâce à un Service
+            System.out.println("Le skater a été update en BDD" + skater);
+            skaterService.update(skater);
+
+            //message
+            req.setAttribute("message", "Votre mot de passe a bien été mis à jour.");
+            System.out.println("mdp mis à jour");
+
+            // rediriger vers la page profile
+            resp.sendRedirect(req.getContextPath() + "/profile");
+
+        } else { // Formulaire refusé.
+            System.out.println("formulaire a été refusé");
+
+            // Réafficher la vue en cas d'erreur
+            // Associer tout ça à notre requête
+            req.setAttribute("checker", checker);
+
+            //Erreurs dans le formulaire
+            req.setAttribute("message", "Il y a des erreurs dans votre formulaire.");
+            this.getServletContext()
+                    .getRequestDispatcher(VIEW)
+                    .forward(req, resp);
+        }
+    }
+
 }

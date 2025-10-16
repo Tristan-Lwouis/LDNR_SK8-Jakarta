@@ -1,0 +1,72 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Détail du Trick</title>
+        <%@include file="jspf/headContent.jspf" %>
+    </head>
+    <body>
+        <%@include file="jspf/header.jspf" %>
+
+        <section>
+            <h1>TriCK DétAiL</h1>
+            <div class="lastArticles">
+                <article class="articleItem">
+                    <div>
+                    <!-- Bloc vidéo -->
+                        <c:if test="${not empty trick}">
+                            <div class="player">              
+                                    <iframe src="${trick.videoUrl}" title="${trick.title}"
+                                        width="560" height="315" frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="videoInfo">
+                                    <h3 class="title">${trick.title}</h3>
+                                    <p class="author">Un sup3r sk8ter :)</p>                         
+                            </div>
+                        
+                            <!-- Actions (likes / notes) -->
+                            <div class="actions">
+                                <button>👍<span>0</span></button>
+                                <button>👎<span>0</span></button>
+                                <span>8.3</span><span>/ 10</span>
+                            </div>
+
+                            <div class="likebar">
+                                <div class="likebar-fill"></div>
+                            </div>
+                        </c:if> 
+                    </div>                  
+                    <!-- Description -->
+                    <div>
+                        <h2>DeScripTioN</h2>      
+                        <c:if test="${not empty trick}">
+                            <p>${trick.description}</p>
+                        </c:if>
+                    </div>  
+                </article>                            
+
+                <!-- Bloc commentaires -->
+                <div class="comments">
+                    <h3>Commentaires :</h3>
+                    <c:forEach var="com" items="${comments}">
+                        <div class="comment">
+                                <p> ${com.content}</p>
+                        </div>
+                    </c:forEach>
+                    <c:if test="${empty comments}">
+                        <p>Aucun commentaire pour ce trick pour le moment.</p>
+                    </c:if>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <%@include file="jspf/footer.jspf" %>
+    </body>
+</html>

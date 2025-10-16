@@ -20,9 +20,9 @@ import services.SkaterService;
  */
 @WebServlet(urlPatterns = "/public/signup")
 public class servletSignUp extends HttpServlet{
-    
-     private static final String VIEW = "/WEB-INF/signup.jsp";
-    
+
+    private static final String VIEW = "/WEB-INF/signup.jsp";
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
@@ -30,7 +30,7 @@ public class servletSignUp extends HttpServlet{
             .getRequestDispatcher(VIEW)
             .forward(req, resp);
     }
-    
+
      @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -45,36 +45,36 @@ public class servletSignUp extends HttpServlet{
 
         if (checker.getErrors().isEmpty()) {
             // Si pas d'erreurs, enregistrer en DB
-            
+
             Skater skater= new Skater();
             var pseudo=req.getParameter("pseudo");
             var email=req.getParameter("email");
             var password=req.getParameter("password");
-        
+
             skater.setPseudo(pseudo);
             skater.setEmail(email);
             skater.setPassword(password);
             skater.setStatusSkater(0);  //valeur par defaut
-            
+
             //Les mettre en BDD
             SkaterService skaterService=new SkaterService();
             skaterService.create(skater);
-            
+
             //skaterService.persist(skater);
-            
-        
+
+
             req.setAttribute("success", "✅ Données enregistrées avec succès !");
-            
+
         }
         //acceder au context depuis la servlet (sans accès hors la servlet)
         /*this.getServletContext()
                 .getRequestDispatcher("/WEB-INF/signup.jsp")
                 .forward(req, resp);*/
-        
+
         this.getServletContext().getRequestDispatcher(VIEW).forward(req, resp);
 
     }
 }
 
-    
+
 
