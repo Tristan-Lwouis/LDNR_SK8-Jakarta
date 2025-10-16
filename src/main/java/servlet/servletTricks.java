@@ -118,7 +118,7 @@ public class servletTricks extends HttpServlet{
                 req.setAttribute("error", "Le commentaire ne peut pas être vide");
             }
 
-            req.getRequestDispatcher("/WEB-INF/tricks.jsp").forward(req, resp);
+            req.getRequestDispatcher(VIEW).forward(req, resp);
         }
 
 
