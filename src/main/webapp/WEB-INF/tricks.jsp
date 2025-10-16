@@ -58,7 +58,7 @@
                         <input type="hidden" name="id" value="${trick.id_trick}">
                         <input type="hidden" name="action" value="addComment">
                         <button class="btn btnghost" type="submit">Ajouter</button>
-                    </form>
+                    </form> 
                 </div>
 
                 <!-- Bloc commentaires -->
@@ -92,9 +92,7 @@
                     <c:if test="${empty comments}">
                         <p>Aucun commentaire pour ce trick pour le moment.</p>
                     </c:if>
-                </div>
-
-                
+                </div>    
             </div>
         </section>
 
