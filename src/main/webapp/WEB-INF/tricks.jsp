@@ -50,18 +50,21 @@
                 </article>
                 
                 <!-- Bloc add commentaire -->
-                <div class="formLabelInput">
-                    <h3>Lâche ton com'</h3>
+                <!-- s'affiche que si l'utilisateur est cpnncté -->
+                <c:if test="${not empty sessionScope.skater}">
+                    <div class="formLabelInput">
+                        <h3>Lâche ton com'</h3>
 
-                    <form action="<c:url value='/public/tricks' />" method="post">
-                        <textarea id="addComment" name="comment" rows="5" cols="60" placeholder="Écris ton commentaire ici..."></textarea>
-                        <input type="hidden" name="id" value="${trick.id_trick}">
-                        <input type="hidden" name="action" value="addComment">
-                        <button class="btn btnghost" type="submit">Ajouter</button>
-                    </form> 
-                </div>
+                        <form action="<c:url value='/public/tricks' />" method="post">
+                            <textarea id="addComment" name="comment" rows="5" cols="60" placeholder="Écris ton commentaire ici..."></textarea>
+                            <input type="hidden" name="id" value="${trick.id_trick}">
+                            <input type="hidden" name="action" value="addComment">
+                            <button class="btn btnghost" type="submit">Ajouter</button>
+                        </form>
+                    </div>
+                </c:if>
 
-                <!-- Bloc commentaires -->
+                <!-- Bloc liste commentaires -->
                 <div class="comments">
                     <h3>Commentaires :</h3>
                     <table>
@@ -70,7 +73,7 @@
                                 <tr>
                                     <td>
                                         <c:url var="imgUrl" value="${skaterMapImage[com.id_skater]}" />
-                                        <img src="${imgUrl}" alt="image de profil">
+                                        <img src="${imgUrl}" class="profile-pic" alt="image de profil">
                                     </td>
                                     <td>${skaterMapPseudo[com.id_skater]}</td>
                                     <td>
