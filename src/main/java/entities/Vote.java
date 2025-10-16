@@ -80,5 +80,4 @@ public class Vote {
         sb.append('}');
         return sb.toString();
     }
-
 }

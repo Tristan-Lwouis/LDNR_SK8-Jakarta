@@ -116,7 +116,7 @@ nav {
     display: block;
     margin-top: 4px;
     font-size: 12px;
-    color: #fe6665;
+    color: #000000;
 }
 
 /* BOUTONS */
@@ -149,6 +149,17 @@ nav {
 .btnprimary:hover {
     background-color: #ff7a79;
     border-color: #ff7a79;
+}
+
+.btnFirst {
+    background-color: rgb(0,0,0,0);
+    color: #fe6665;
+    border: 2px solid #fe6665;
+}
+
+.btnFirst:hover {
+    background-color: #fe6665;
+    color: #111;
 }
 
 .btn:hover {

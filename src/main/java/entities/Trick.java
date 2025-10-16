@@ -4,6 +4,8 @@
  */
 package entities;
 
+import services.ServiceFactory;
+
 import java.sql.Date;
 import java.util.Objects;
 
@@ -17,8 +19,22 @@ public class Trick extends Entity {
     private String title;
     private String description;
     private String videoUrl;
-    private Date creationDate;
     private Long id_skater;
+    //todo : es ce que le "format" Date.sql correspond a ce qu'on a besoin ?
+    private Date creationDate;
+    //Attributs qui ne sont pas dans la BDD (oui on aurait du faire des DTO)
+    private int upVotes;
+    private int downVotes;
+
+    @Override
+    public Long getId() {
+        return id_trick;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id_trick = id;
+    }
 
     public Long getId_trick() {
         return id_trick;
@@ -52,6 +68,14 @@ public class Trick extends Entity {
         this.videoUrl = videoUrl;
     }
 
+    public Long getId_skater() {
+        return id_skater;
+    }
+
+    public void setId_skater(Long id_skater) {
+        this.id_skater = id_skater;
+    }
+
     public Date getCreationDate() {
         return creationDate;
     }
@@ -60,12 +84,28 @@ public class Trick extends Entity {
         this.creationDate = creationDate;
     }
 
-    public Long getId_skater() {
-        return id_skater;
+    public int getUpVotes() {
+        return upVotes;
     }
 
-    public void setId_skater(Long id_skater) {
-        this.id_skater = id_skater;
+    public void setUpVotes(int upVotes) {
+        this.upVotes = upVotes;
+    }
+
+    public int getDownVotes() {
+        return downVotes;
+    }
+
+    public void setDownVotes(int downVotes) {
+        this.downVotes = downVotes;
+    }
+
+    public Skater getSkater() {
+        return ServiceFactory.getSkaterService().read(id_skater);
+    }
+
+    public int getVoteUp() {
+        return ServiceFactory.getVoteService().nbVoteByTrick(true, id_trick);
     }
 
     @Override
@@ -112,17 +152,15 @@ public class Trick extends Entity {
 
     @Override
     public String toString() {
-        return "Trick{" + "id_trick=" + id_trick + ", title=" + title + ", description=" + description + ", videoUrl=" + videoUrl + ", creationDate=" + creationDate + ", id_skater=" + id_skater + '}';
-    }
-
-    @Override
-    public Long getId() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void setId(Long id) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        StringBuilder sb = new StringBuilder();
+        sb.append("Trick{");
+        sb.append("id_trick=").append(id_trick);
+        sb.append(", title=").append(title);
+        sb.append(", description=").append(description);
+        sb.append(", videoUrl=").append(videoUrl);
+        sb.append(", id_skater=").append(id_skater);
+        sb.append('}');
+        return sb.toString();
     }
 
 }

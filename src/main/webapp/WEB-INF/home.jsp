@@ -47,7 +47,8 @@
                                 <span class="rank">2#</span>
                             </div>
                             <div class="player">
-                                <iframe src="https://www.youtube.com/embed/Q_5yQ-5zLXM" title="Skate video"
+<%--                                https://www.youtube.com/shorts/5-iQs5ASwt4--%>
+                                <iframe src="https://www.youtube.com/embed/5-iQs5ASwt4" title="Skate video"
                                     width="560" height="315" frameborder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -126,10 +127,12 @@
                 <section class="lastArticleTitle">
                     <h2>DErnIers TriCKs :</h2>
                     <div class="lastArticles">
+                        <c:forEach var="trick" items="${requestScope.monthTrick}">
+<%--                            <p>${requestScope.trick.name}</p>--%>
                         <article class="articleItem">
                             <div>
                                 <div class="player">
-                                    <iframe src="https://www.youtube.com/embed/aiJLTpF2i9k" title="Skate video"
+                                    <iframe src="${trick.videoUrl}" title="Skate video"
                                         width="560" height="315" frameborder="0"
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                         referrerpolicy="strict-origin-when-cross-origin"
@@ -137,7 +140,7 @@
                                 </div>
 
                                 <div class="actions">
-                                    <button>👍 <span>0</span></button>
+                                    <button>👍 <span>${trick.videoUrl}</span></button>
                                     <button>👎 <span>0</span></button>
                                     <!-- Valeur a calculer en java -->
                                     <span>8</span><span>/ 10</span>
@@ -148,37 +151,26 @@
                             </div>
                             <div>
                                 <div class="articleItemDescription">
-                                    <h3 class="title">SuperTricks - Holy no grind</h3>
-                                    <a href="lienVersLaPageDuProfil">
-                                        <p class="author">Corey Tailor</p>
+                                    <h3 class="title">${trick.title}</h3>
+                                    <%-- todo : lien vers la page de l'auteur de la video--%>
+                                    <c:url var="profileUrl" value="/public/profile">
+                                        <c:param name="id" value="${trick.skater.id_skater}" />
+                                    </c:url>
+                                    <a href="<c:url value="/profile?id=${trick.skater.id_skater}"/>">
+                                        <p class="author">${trick.skater.pseudo}</p>
                                     </a>
-                                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis iure
-                                        eius
-                                        voluptates labore
-                                        magni quia et omnis cum commodi officiis ullam quas impedit,
-                                        voluptatibus magnam
-                                        odit
-                                        consequuntur officia. Iure, pariatur.Lorem ipsum dolor sit amet
-                                        consectetur,
-                                        adipisicing
-                                        elit. Facilis iure eius voluptates labore magni quia et omnis cum
-                                        commodi officiis
-                                        ullam
-                                        quas impedit, voluptatibus magnam odit consequuntur officia. Iure,
-                                        pariatur.Lorem
-                                        ipsum
-                                        dolor sit amet consectetur, adipisicing elit. Facilis iure eius
-                                        voluptates labore
-                                        magni quia
-                                        et omnis cum commodi officiis ullam quas impedit, voluptatibus magnam
-                                        odit
-                                        consequuntur
-                                        officia. Iure, pariatur.</p>
-                                    <a class="btn btnprimary articleItemButton"
-                                        href="<c:url value="/public/tricks?id=${trick.id}"/>">VOIR PLUS !</a>
+                                    <p>${trick.description}</p>
+                                    <%-- todo : lien vers la page de la video avec un parametre dans l'URL !--%>
+                                    <c:url var="trickUrl" value="/public/trick">
+                                        <c:param name="id" value="${trick.id_trick}" />
+                                    </c:url>
+                                    <a class="btn btn-primary articleItemButton" href="${trickUrl}">
+                                        VOIR PLUS !
+                                    </a>
                                 </div>
                             </div>
                         </article>
+                    </c:forEach>
                     </div>
                 </section>
             </main>

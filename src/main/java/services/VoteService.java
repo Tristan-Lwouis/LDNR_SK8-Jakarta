@@ -5,11 +5,16 @@
 package services;
 
 import db.DBConnector;
+import entities.Trick;
 import entities.Vote;
+
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -17,13 +22,10 @@ import java.sql.Statement;
  */
 public class VoteService {
 
+    // ATTRIBUTS
     protected Connection connection = DBConnector.getConnection();
-    //todo : es ce qu'il y a vraiment besoin d'un service pour les votes ?
-    //Je pense pour pouvoir créer la valeur de vote en + ou - (normalement pas d'update je pense par contre)
 
-    public VoteService() {
-    }
-
+    // MÉTHODES
     public Vote createInstance(ResultSet rs) throws SQLException {
         Vote v = new Vote();
         v.setVote(rs.getBoolean("vote"));
@@ -52,6 +54,22 @@ public class VoteService {
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage(), ex);
         }
+    }
+
+    public int nbVoteByTrick(boolean upOrDown, long id_trick) {
+        String sql = "SELECT COUNT(*) AS total FROM vote WHERE vote = ? AND id_trick = ?";
+        try (var stmt = connection.prepareStatement(sql)) {
+            stmt.setBoolean(1, upOrDown);
+            stmt.setLong(2, id_trick);
+            try (var rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("total");
+                }
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException("Erreur lors du comptage des votes : " + ex.getMessage(), ex);
+        }
+        return 0;
     }
 
     public void update(Vote obj) {
@@ -130,5 +148,40 @@ public class VoteService {
             throw new RuntimeException(ex.getMessage(), ex);
         }
         return count;
+    }
+
+    public void attachVotesToTricks(ArrayList<Trick> tricks) throws SQLException {
+        if (tricks == null || tricks.isEmpty()) return;
+
+        // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
+        ArrayList<Long> ids = new ArrayList<>();
+        for (Trick t : tricks) {
+            ids.add(t.getId_trick());
+        }
+        // construction des query de la requete SQL (meme méthode que .toString())
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ids.size(); i++) {
+            if (i > 0) sb.append(",");
+            sb.append("?");
+        } // donne ?,?,?,... n fois ou j'ai un id_trick
+        String query = sb.toString();
+
+        // Creation d'un map id -> (up, down)
+        String sql = "SELECT id_trick, SUM(voteValue) AS up, COUNT(*) - SUM(voteValue) AS down FROM vote WHERE id_trick IN (" + query + ") GROUP BY id_trick;";
+        Map<Long, int[]> hashMapVote = new HashMap<>();
+
+        try (var ps = connection.prepareStatement(sql)) {
+            int i = 1;
+            for (Long id : ids) ps.setLong(i++, id);
+
+            try (var rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    long id_trick = rs.getLong("id_trick");
+                    int up = rs.getInt("up");
+                    int down = rs.getInt("down");
+                    hashMapVote.put(id_trick, new int[]{ up, down });
+                }
+            }
+        }
     }
 }
