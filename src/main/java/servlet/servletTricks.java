@@ -103,7 +103,7 @@ public class servletTricks extends HttpServlet{
 
                     // Sauvegarde dans la base
                     CommentService commentService = new CommentService();
-                    commentService.persist(comment);
+                    commentService.create(comment);
 
                     resp.sendRedirect(req.getContextPath() + "/public/tricks?id=" + trickId);
                     return;
@@ -118,7 +118,6 @@ public class servletTricks extends HttpServlet{
                 req.setAttribute("error", "Le commentaire ne peut pas être vide");
             }
 
-            // Forward vers la JSP si erreur
             req.getRequestDispatcher("/WEB-INF/views/trick.jsp").forward(req, resp);
         }
 

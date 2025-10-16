@@ -34,7 +34,7 @@ public class CommentService extends Service<Comment> {
     }
 
     @Override
-    protected void create(Comment obj) {
+    public void create(Comment obj) {
         String sql = "INSERT INTO comment (content, statusCom, id_skater, id_trick)"
                 + " VALUES (?, ?, ?, ?)";
         try {
