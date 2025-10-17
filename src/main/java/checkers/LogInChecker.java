@@ -31,13 +31,21 @@ public class LogInChecker extends FormChecker<Skater> {
 //            errors.put("email", "L'adresse mail est incorrecte");
 //            System.out.println("L'adresse mail est incorrecte");
             var skater = ServiceFactory.getSkaterService().read(email);
-            if (skater == null || !BCrypt.checkpw(pwd, skater.getPassword())) { // pas d'utilisateur en DB ou pas le bon mot de passe
-                errors.put("email", "Les paramètres de connexion sont incorrects");
-                errors.put("password", "Les paramètres de connexion sont incorrects");
-                System.out.println("Les paramètres de connexion sont incorrects");
-            } else { // Si il existe dans la BDD :
+        if (skater == null || !BCrypt.checkpw(pwd, skater.getPassword())) {
+            errors.put("email", "Les paramètres de connexion sont incorrects");
+            errors.put("password", "Les paramètres de connexion sont incorrects");
+            System.out.println("Les paramètres de connexion sont incorrects");
+        }
+
+        // Vérification du statut
+        if (skater != null && errors.isEmpty()) {
+            if (skater.getStatusSkater() != 0) {
+                errors.put("statusSkater", "Votre compte a été désactivé ou supprimé");
+                System.out.println("Connexion refusée : statusSkater = " + skater.getStatusSkater());
+            } else {
                 objet = skater;
             }
+        }
 
         //Bof prcq ça donne une indication à l'utilisateur si ce n'est pas lui ?
 //        if (pwd.length() < MIN_PWD_SIZE) {
@@ -48,5 +56,6 @@ public class LogInChecker extends FormChecker<Skater> {
         System.out.println("Aucune erreurs dans le formulaire : " + errors.isEmpty());
         return errors.isEmpty();
     }
+
 }
 

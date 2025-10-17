@@ -4,6 +4,10 @@
 
 <head>
     <title>Home SK'8</title>
+    <c:if test="${not empty success}">
+        <meta http-equiv="refresh" content="4;<c:url value="/profile"/>">
+    </c:if>
+    
     <%@include file="jspf/headContent.jspf" %>
 </head>
 <body>
@@ -31,9 +35,11 @@
                         <span>Email :</span>
                         <span>${sessionScope.skater.email}</span>
                     </div>
-                    <div>
-                        <button type="button" class="btn btnprimary" id="desactivate">DÉSACTIVER MON PROFIL</button>
-                    </div>
+                    <form class="form" id="password-form" action="<c:url value="/profile"/>" method="post">
+                        <div>
+                            <button type="submit" class="btn btnprimary" id="desactivate"  name="btnDesactivate" value="desactivateValue">DÉSACTIVER MON PROFIL</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -85,63 +91,67 @@
                     <span class="form-help">${requestScope.checker.errors.confirmPassword}</span>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btnprimary">METTRE À JOUR</button>
+                    <button type="submit" class="btn btnprimary" name="formMdpChange" value="mdpChange">METTRE À JOUR</button>
                     <button type="reset" class="btn btnghost">ANNULER</button>
                 </div>
+                <c:if test="${not empty success}">
+                    <p class="success">${success}</p>
+                </c:if>
             </form>
         </section>
         <section>
-            <div class="posterUnNouveauTrick">
-                <a class="btn btnprimary articleItemButton"
-                   href="<c:url value="/profile/newTrick"/>">PoSteR un NouVeaU TriCK !</a>
-            </div>
+            <c:if test="${sessionScope.skater.id_skater != 1}">
+                <div class="posterUnNouveauTrick">
+                    <a class="btn btnprimary articleItemButton"
+                       href="<c:url value="/profile/newTrick"/>">PoSteR un NouVeaU TriCK !</a>
+                </div>
+            </c:if>
         </section>
     </main>
                 
         <!-- Section mes vidéos -->
     <section class="lastArticleTitle">
-        <h2>MeS viDé0s : [3]</h2>
-        <div class="lastArticles">
-            <article class="articleItem">
+        <h2>MeS viDé0s</h2>
+        
+        <c:forEach var="trick" items="${requestScope.myTrick}">
+            <c:if test="${empty trick}">
                 <div>
-                    <div class="player">
-                        <iframe src="https://www.youtube.com/embed/aiJLTpF2i9k" title="Skate video" width="560"
-                                height="315" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
+                    <p>Vous n'avez pas de vidéos à afficher !</p>
+                </div>
+            </c:if>
+            <c:if test="${not empty trick}">
+                <div class="lastArticles">
+                    <article class="articleItem">
+                        <div>
+                            <div class="player">
+                                <iframe src="${trick.videoUrl}" title="Skate video" width="560"
+                                        height="315" frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
 
-                    <div class="actions">
-                        <button>👍 <span>0</span></button>
-                        <button>👎 <span>0</span></button>
-                        <!-- Valeur a calculer en java -->
-                        <span>8</span><span>/ 10</span>
-                    </div>
-                    <div class="likebar">
-                        <div class="likebar-fill"></div>
-                    </div>
+                            <div class="actions">
+                                <button>👍 <span>0</span></button>
+                                <button>👎 <span>0</span></button>
+                                <!-- Valeur a calculer en java -->
+                                <span>8</span><span>/ 10</span>
+                            </div>
+                            <div class="likebar">
+                                <div class="likebar-fill"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="articleItemDescription">
+                                <h3 class="title">${trick.title}</h3>
+
+                                <p>${trick.description}</p>
+                                <a class="btn btnprimary articleItemButton" href="<c:url value="/public/tricks?id=${trick.id_trick}"/>">VOIR PLUS !</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <div>
-                    <div class="articleItemDescription">
-                        <h3 class="title">SuperTricks - Holy no grind</h3>
-                        <a href="lienVersLaPageDuProfil">
-                            <p class="author">Corey Tailor</p>
-                        </a>
-                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis iure eius voluptates
-                            labore
-                            magni quia et omnis cum commodi officiis ullam quas impedit, voluptatibus magnam odit
-                            consequuntur officia. Iure, pariatur.Lorem ipsum dolor sit amet consectetur, adipisicing
-                            elit. Facilis iure eius voluptates labore magni quia et omnis cum commodi officiis ullam
-                            quas impedit, voluptatibus magnam odit consequuntur officia. Iure, pariatur.Lorem ipsum
-                            dolor sit amet consectetur, adipisicing elit. Facilis iure eius voluptates labore magni
-                            quia
-                            et omnis cum commodi officiis ullam quas impedit, voluptatibus magnam odit consequuntur
-                            officia. Iure, pariatur.</p>
-                        <a class="btn btnprimary articleItemButton" href="lienVersLaPageDuTrick">VOIR PLUS !</a>
-                    </div>
-                </div>
-            </article>
-        </div>
+            </c:if>                
+        </c:forEach>
     </section>
     <%@include file="jspf/footer.jspf" %>
 </body>

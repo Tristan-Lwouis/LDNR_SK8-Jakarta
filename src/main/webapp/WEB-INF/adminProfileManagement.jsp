@@ -19,7 +19,7 @@
             <a class="btn btnghost" href="/SK8/admin/comment-management">Commentaires</a>
             <a class="btn btnghost" href="/SK8/admin/profile-management">Skaters</a>
             <h1>Liste des utilisateurs désactivés:</h1>
-            <table border="1" cellpadding="5" cellspacing="0">
+            <table>
                 <thead>
                     <tr>
                         <th>Pseudo</th>
@@ -37,7 +37,7 @@
                                 <form action="<c:url value="/admin/profile-management"/>" method="post">
                                     <input type="hidden" id="id" name="id" value="${skater.id_skater}">
                                     <input type="hidden" name="action" value="reactivate">
-                                    <button type="submit">Ré-activer</button>
+                                    <button class="btn btnghost" type="submit">Ré-activer</button>
                                 </form>
                             </td>
                         </tr>
@@ -57,7 +57,8 @@
                 </thead>
                 <tbody>
                     <c:forEach items="${requestScope.skaters}" var="skater">
-                        <c:if test="${skater.statusSkater == 0}">
+                        <!-- j'affiche tout les skateurs actifs sauf l'admin -->
+                        <c:if test="${skater.statusSkater == 0 && skater.id_skater != 1}"> 
                             <tr>
                                 <td>${skater.pseudo}</td>
                                 <td>${skater.email}</td>
@@ -65,14 +66,14 @@
                                     <form action="<c:url value="/admin/profile-management"/>" method="post">
                                         <input type="hidden" id="id" name="id" value="${skater.id_skater}">
                                         <input type="hidden" name="action" value="desactivate">
-                                        <button type="submit">Désactiver</button>
+                                        <button class="btn btnghost" type="submit">Désactiver</button>
                                     </form>
                                 </td>
                                 <td>
                                     <form action="<c:url value="/admin/profile-management"/>" method="post">
                                         <input type="hidden" id="id" name="id" value="${skater.id_skater}">
                                         <input type="hidden" name="action" value="delete">
-                                        <button type="submit">Supprimer</button>
+                                        <button class="btn btnghost" type="submit">Supprimer</button>
                                     </form>
                                 </td>
                             </tr>
