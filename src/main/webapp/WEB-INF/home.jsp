@@ -14,7 +14,6 @@
             <main>
                 <img src="<c:url value="/assets/image/Wall.png"/>" alt="skate>r" id="wallpaper">
                 <div id="TextWelcome">
-<%--                    <img id="fire" src="<c:url value="/assets/image/fire.png"/>" alt="fire">--%>
                     <h1>SK'8 - VIDEOBLOG</h1>
                     <p>Bienvenue sur SK'8, le blog de skate. Retrouvez les meilleurs articles et videos de skate
                         ! Partage
@@ -43,13 +42,12 @@
                     <h2>ToP 3 VidEos dU mOis</h2>
                     <div class="top3">
                         <!-- DEUXIEME VIDEO -->
-                        <article class="videoCard notFirst">
+                        <article class="videoCard" id="michel">
                             <div class="crown">
                                 <img src="<c:url value="/assets/image/Crown.png"/>" alt="crown">
                                 <span class="rank">2#</span>
                             </div>
                             <div class="player">
-<%--                                https://www.youtube.com/shorts/5-iQs5ASwt4--%>
                                 <iframe src="https://www.youtube.com/embed/5-iQs5ASwt4" title="Skate video"
                                     width="560" height="315" frameborder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -98,7 +96,7 @@
                         </article>
 
                         <!-- TROISIEME VIDEO -->
-                        <article class="videoCard notFirst">
+                        <article class="videoCard" id="notFirst3">
                             <div class="crown">
                                 <img src="<c:url value="/assets/image/Crown.png"/>" alt="crown">
                                 <span class="rank">3#</span>

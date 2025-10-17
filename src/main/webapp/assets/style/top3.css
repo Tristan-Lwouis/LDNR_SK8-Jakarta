@@ -78,9 +78,11 @@
     background: linear-gradient(50deg, #020202 0%, #fe6665 100%);
 }
 
-.likebar-fill[data-fill]
+#michel {
+    transform: translateY(100px);
+}
 
-.notFirst {
+#notFirst3 {
     transform: translateY(100px);
 }
 
