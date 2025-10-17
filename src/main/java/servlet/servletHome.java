@@ -28,7 +28,7 @@ public class servletHome extends HttpServlet {
         try {
             ArrayList<Trick> monthTrick = ServiceFactory.getTrickService().getMonthTricks();
             ServiceFactory.getVoteService().attachVotesToTricks(monthTrick);
-            ServiceFactory.getVoteService().attachAlreadyVoted(monthTrick);
+//            ServiceFactory.getVoteService().attachAlreadyVoted(monthTrick);
             /*todo : initialiser un hashmap (sans doublon ?) de tous les id_trick et pour chacun d'entre eux comptabiliser les true et false
             *  -> A faire dans voteService avec une fonction qui prend la monthTrick en entrée */
         // Ajout dans la requête pour que la JSP puisse l'utiliser

@@ -144,8 +144,12 @@
                                     <form action="<c:url value="/public/home"/>" method="post">
                                         <input type="hidden" name="trick_id" value="${trick.id_trick}"/>
 
-                                        <button type="submit" name="vote" value="upvote" <c:if test="${sessionScope.skater.id_skater == trick.skater.id_skater}"> disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed" </c:if>>
-                                                👍<span>${trick.upVoteStr}</span>
+<%--                                        <c:if test="${trick.alreadyVoted == 1}"> disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed" </c:if>--%>
+
+                                        <button type="submit" name="vote" value="upvote"
+                                                <c:if test="${sessionScope.skater.id_skater == trick.skater.id_skater }"> disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed" </c:if>
+                                        >👍
+                                            <span>${trick.upVoteStr}</span>
                                         </button>
 
                                         <button type="submit" name="vote" value="downvote" <c:if test="${sessionScope.skater.id_skater == trick.skater.id_skater}">disabled style="background-color: #424141; color: #fe6665; cursor: not-allowed"</c:if>>

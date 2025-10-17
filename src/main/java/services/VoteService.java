@@ -131,45 +131,50 @@ public class VoteService {
         }
     }
 
-    public void attachAlreadyVoted(ArrayList<Trick> tricks, boolean voteValue, long currentSkater) throws SQLException {
-        // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
-        ArrayList<Long> ids = new ArrayList<>();
-        for (Trick trick : tricks) {
-            ids.add(trick.getId_trick());
-        }
-        // construction des query de la requete SQL (meme méthode que .toString())
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < ids.size(); i++) {
-            if (i > 0) sb.append(",");
-            sb.append("?");
-        } // donne ?,?,?,... n fois ou j'ai un id_trick
-        String query = sb.toString();
-
-        //Construction d'une méga requête sql
-        String sql = "SELECT id_trick, voteValue FROM vote WHERE id_skater = ? AND id_trick IN (" + query + ");";
-        ArrayList<Long> AlreadyVoted = new ArrayList<Long>();
-
-        try (var stmt = connection.prepareStatement(sql)) {
-            stmt.setLong(1, currentSkater);
-
-            int i = 1;
-            for (Long id : ids) stmt.setLong(i++, id);
-
-            try (var rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    long id_trick = rs.getLong("id_trick");
-                    AlreadyVoted.add(id_trick);
-                }
-            } catch (SQLException ex) {
-                throw new RuntimeException(ex.getMessage(), ex);
-            }
-        }
-
-        for (Trick trick : tricks) {
-            if(AlreadyVoted.contains(trick.getId_trick())){
-                trick.setAlredyVoted(voteValue); manque le where voteValue = xxx dans la requete
-            }
-        }
-    }
+//    public void attachAlreadyVoted(ArrayList<Trick> tricks, int voteValue, long currentSkater) throws SQLException {
+//        // Collecte de tous les id_trick dans la liste de tricks récuperée depuis la BDD
+//        ArrayList<Long> ids = new ArrayList<>();
+//        for (Trick trick : tricks) {
+//            ids.add(trick.getId_trick());
+//        }
+//        // construction des query de la requete SQL (meme méthode que .toString())
+//        StringBuilder sb = new StringBuilder();
+//        for (int i = 0; i < ids.size(); i++) {
+//            if (i > 0) sb.append(",");
+//            sb.append("?");
+//        } // donne ?,?,?,... n fois ou j'ai un id_trick
+//        String query = sb.toString();
+//
+//        //Construction d'une méga requête sql
+//        String sql = "SELECT id_trick FROM vote WHERE id_skater = ? AND voteValue = ? AND id_trick IN (" + query + ");";
+//        ArrayList<Long> AlreadyVoted = new ArrayList<Long>();
+//
+//        try (var stmt = connection.prepareStatement(sql)) {
+//            stmt.setLong(1, currentSkater);
+//            stmt.setInt(2, voteValue);
+//
+//            int i = 3;
+//            for (Long id : ids) stmt.setLong(i++, id);
+//
+//            try (var rs = stmt.executeQuery()) {
+//                while (rs.next()) {
+//                    long id_trick = rs.getLong("id_trick");
+//                    AlreadyVoted.add(id_trick);
+//                }
+//            } catch (SQLException ex) {
+//                throw new RuntimeException(ex.getMessage(), ex);
+//            }
+//        }
+//
+//        // Réinjecter dans chaque Trick en fonction de l'id
+//        for (Trick trick : tricks) {
+//
+//        }
+//            if (vote == null){
+//            if(AlreadyVoted.contains(trick.getId_trick())){
+//                trick.setAlredyVoted(voteValue);
+//            }
+//        }
+//    }
 
 }
