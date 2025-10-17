@@ -60,8 +60,6 @@ public class servletProfil extends HttpServlet{
 
         if ("desactivateValue".equals(btnDesactivate)) {
 
-            System.out.println("xxxxxxxxxxx");
-
             var skaterService = ServiceFactory.getSkaterService();
             //Récupérer la session et le skater en session
             var session = req.getSession();
@@ -82,7 +80,7 @@ public class servletProfil extends HttpServlet{
 
             // invalider la session et rediriger vers la page profile
             session.invalidate();
-            resp.sendRedirect(req.getContextPath() + "/");
+            resp.sendRedirect(req.getContextPath() + "/public/desactivate");
 
         }
 
