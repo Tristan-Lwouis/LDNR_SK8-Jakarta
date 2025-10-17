@@ -19,8 +19,8 @@
         <main class="auth-page">
             <h1>InScRiPtIon</h1>
             <section class="card">
-                <img id="cross" src="/assets/image/Cross.png" alt="cross">
-                <img id="arrow" src="/assets/image/arrow.png" alt="arrow">
+                <img id="cross" src="<c:url value="/assets/image/Cross.png"/>" alt="cross">
+                <img id="arrow" src="<c:url value="/assets/image/arrow.png"/>" alt="arrow">
 
                 <form class="form" action="<c:url value="/public/signup"/>" method="post">
                     <div class="formLabelInput">
